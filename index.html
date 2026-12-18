@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>كوزمتك امير</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Reem+Kufi:wght@500;700&family=Lalezar&display=swap" rel="stylesheet">
 <style>
 :root{--p:#ff5fa2;--s:#b388ff;--m:#6ee7d8;--bg:#170b2e;--tx:#fff3fb;--mu:#cbb8e6;--gl:rgba(255,255,255,.09);--ln:rgba(255,255,255,.18)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#170b2e;color:var(--tx);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.7;background:radial-gradient(circle at 15% 10%,color-mix(in srgb,var(--p) 35%,transparent),transparent 45%),radial-gradient(circle at 90% 80%,color-mix(in srgb,var(--s) 40%,transparent),transparent 50%),var(--bg);background-attachment:fixed}
-h1,h2,h3{font-family:"Reem Kufi",sans-serif;margin:0;line-height:1.25}
+body{margin:0;min-height:100vh;background:#170b2e;color:var(--tx);font-family:var(--bf,"IBM Plex Sans Arabic"),Tahoma,sans-serif;line-height:1.7;background:var(--bg);background-attachment:fixed}
+h1,h2,h3{font-family:var(--hf,"Reem Kufi"),sans-serif;margin:0;line-height:1.25}
 button,input,select,textarea{font:inherit}
 button,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--m);outline-offset:2px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-.glass{background:var(--gl);border:1px solid var(--ln);border-radius:20px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.btn{background:linear-gradient(135deg,var(--p),var(--s));color:#fff;border:0;border-radius:99px;padding:9px 22px;font-weight:600}
+.glass{background:var(--gl);border:1px solid var(--ln);border-radius:var(--r,20px);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn{background:linear-gradient(135deg,var(--p),var(--s));color:#fff;border:0;border-radius:var(--br,99px);padding:9px 22px;font-weight:600}
 .btn.sm{padding:3px 14px;font-size:.9rem}.btn.ghost{background:none;border:1px solid var(--ln)}
 input,select,textarea{width:100%;background:rgba(255,255,255,.1);border:1px solid var(--ln);border-radius:12px;color:var(--tx);padding:9px 12px;margin:4px 0 10px}
 select option{color:#000}
@@ -23,17 +24,17 @@ label{font-size:.9rem;color:var(--mu)}
 .hide{display:none!important}
 #auth{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px}
 .box{width:min(420px,100%);padding:28px}
-.box h1{font-size:clamp(3rem,13vw,4.4rem);text-align:center;margin-bottom:4px}
+.box h1{font-size:calc(clamp(3rem,13vw,4.4rem)*var(--ns,1));text-align:center;margin-bottom:4px}
 .box .sub{text-align:center;color:var(--mu);margin:4px 0 18px}
 .tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1}
 .err{color:#ffb3c8;min-height:1.5em;font-size:.9rem}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:12px;flex-wrap:wrap}
-.shopname{font-family:Lalezar,"Reem Kufi",sans-serif;font-weight:400;line-height:1.15}
+.shopname{font-family:var(--nf,"Lalezar"),"Reem Kufi",sans-serif;font-weight:400;line-height:1.15}
 .shopname b{display:inline-block;font-weight:400;margin-inline:.1em;background:linear-gradient(100deg,var(--p),var(--m),var(--s),var(--p));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite,bob 2.6s ease-in-out infinite;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--p) 70%,transparent))}
 .shopname b:nth-child(2){animation-delay:0s,-1.2s}
 @keyframes shine{to{background-position:300% 0}}
 @keyframes bob{50%{transform:translateY(-6px) scale(1.07)}}
-.logo{font-size:2.7rem}
+.logo{font-size:calc(2.7rem*var(--ns,1))}
 .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;padding:28px 0}
 .hero h2{font-size:clamp(1.9rem,5vw,3.2rem);min-height:3.2em;transition:opacity .6s}
@@ -48,10 +49,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 @keyframes sweep{60%,100%{transform:translateX(120%)}}
 h3.sec{font-size:1.7rem;margin:18px 0 12px}
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.cat{background:var(--gl);border:1px solid var(--ln);border-radius:22px;padding:18px 8px 14px;color:var(--tx);text-align:center;transition:.3s}
+.cat{background:var(--gl);border:1px solid var(--ln);border-radius:var(--r,22px);padding:18px 8px 14px;color:var(--tx);text-align:center;transition:.3s}
 .cat:hover,.cat[aria-pressed=true]{border-color:var(--p);box-shadow:0 0 28px color-mix(in srgb,var(--p) 55%,transparent);transform:translateY(-4px)}
 .cat svg{width:76px;height:76px;display:block;margin:0 auto 8px;overflow:visible}
-.cat span{font-family:"Reem Kufi";font-size:1.15rem}
+.cat span{font-family:var(--hf,"Reem Kufi");font-size:1.15rem}
 .stick,.lid,.mist,.spk{transition:.4s}.pan{transform-box:fill-box;transform-origin:center}
 .c-lips:hover .stick{transform:translateY(-10px) rotate(-5deg);transform-origin:32px 40px}
 .c-eyes:hover .pan{animation:pop .5s ease-in-out infinite alternate}.c-eyes .pan:nth-of-type(2){animation-delay:.12s!important}.c-eyes .pan:nth-of-type(3){animation-delay:.24s!important}.c-eyes .pan:nth-of-type(4){animation-delay:.36s!important}
@@ -75,28 +76,102 @@ td input,td select{margin:0;padding:5px 8px;min-width:80px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--ln)}
 .sw2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .vch{background:linear-gradient(160deg,rgba(255,95,162,.2),rgba(179,136,255,.2));border:2px dashed var(--ln);border-radius:20px;padding:18px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bgi,none) center/cover no-repeat;opacity:.4;pointer-events:none}
+html[data-na=shine] .shopname b{animation:shine 4s linear infinite}
+html[data-na=glow] .shopname b{animation:shine 6s linear infinite,glw 1.8s ease-in-out infinite alternate}
+html[data-na=pulse] .shopname b{animation:shine 4s linear infinite,np 1s ease-in-out infinite alternate}
+html[data-na=none] .shopname b{animation:none;filter:none}
+html[data-na] .shopname b:nth-child(2){animation-delay:0s,-.5s}
+@keyframes glw{from{filter:drop-shadow(0 0 3px var(--p))}to{filter:drop-shadow(0 0 24px var(--p))}}
+@keyframes np{to{transform:scale(1.1)}}
+.faces[data-ha=fade] .face:not([data-p="0"]){opacity:0;filter:none;transform:translateX(-50%) scale(.9)}
+.faces[data-ha=float] .face{animation:fl 5s ease-in-out infinite;opacity:1;filter:none}
+.faces[data-ha=float] .face:nth-child(2){animation-delay:-1.6s}.faces[data-ha=float] .face:nth-child(3){animation-delay:-3.2s}
+@keyframes fl{50%{translate:0 -14px}}
+.faces[data-ha=none] .face::after{display:none}
+.ico{transition:transform .3s}
+.cimg{width:76px;height:76px;object-fit:cover;border-radius:18px;display:block;margin:0 auto 8px}
+.gen .cat svg,.gen .cat svg *{animation:none!important;transform:none!important}
+html[data-ca=lift] .cat:hover .ico{transform:translateY(-10px) scale(1.12)}
+html[data-ca=pulse] .cat:hover .ico{animation:pu .6s ease-in-out infinite alternate}
+html[data-ca=spin] .cat:hover .ico{animation:spn 1s linear infinite}
+html[data-ca=bounce] .cat:hover .ico{animation:bn .5s ease infinite alternate}
+html[data-ca=shake] .cat:hover .ico{animation:sh .45s linear infinite}
+html[data-ca=swing] .cat:hover .ico{animation:swg .8s ease-in-out infinite alternate;transform-origin:top center}
+@keyframes pu{to{transform:scale(1.2)}}@keyframes spn{to{transform:rotate(360deg)}}@keyframes bn{to{transform:translateY(-14px)}}@keyframes swg{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+#modal.peek{background:rgba(10,4,24,.08);place-items:end center;pointer-events:none}
+#modal.peek>div{pointer-events:auto;max-height:52vh}
 @media(max-width:720px){.hero{grid-template-columns:1fr}.faces{height:300px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--ease:cubic-bezier(.34,1.56,.64,1)}
+body{font-family:-apple-system,"SF Arabic",var(--bf,"IBM Plex Sans Arabic"),Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(80px);opacity:.5;animation:drift 20s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:var(--p);top:-25vmax;right:-20vmax}
+.aurora i:nth-child(2){background:var(--s);bottom:-30vmax;left:-20vmax;animation-delay:-7s}
+.aurora i:nth-child(3){background:var(--m);width:45vmax;height:45vmax;top:30%;left:35%;opacity:.28;animation-delay:-13s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.2) rotate(40deg)}}
+@keyframes fup{from{opacity:0;transform:translateY(22px) scale(.97)}}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes rot{to{--a:360deg}}
+.glass,.cat,header{-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 30px rgba(0,0,0,.22)}
+header{position:sticky;top:0;z-index:9;background:rgba(23,11,46,.5);border-bottom:1px solid var(--ln);box-shadow:none}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px rgba(0,0,0,.25);transition:transform .3s var(--ease),filter .2s}
+.btn:active,.cat:active{transform:scale(.93)}
+input,select,textarea{border:1px solid transparent;border-radius:14px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 4px rgba(255,255,255,.14)}
+#auth{position:relative;overflow:hidden}
+.decor{position:absolute;inset:0;pointer-events:none}
+.fl{position:absolute;left:var(--x);top:var(--y);width:62px;animation:flo var(--t) ease-in-out infinite alternate;animation-delay:var(--d);filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))}
+.fl svg{width:100%;overflow:visible}
+@keyframes flo{from{transform:translateY(0) rotate(-9deg)}to{transform:translateY(-30px) rotate(11deg)}}
+.box{position:relative;z-index:2;animation:fup .9s var(--ease) both;border-radius:34px;padding:30px 26px}
+.box::before{content:"";position:absolute;inset:-2px;border-radius:36px;padding:2px;background:conic-gradient(from var(--a),var(--p),var(--m),var(--s),var(--p));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:rot 6s linear infinite;pointer-events:none}
+.box>*{animation:fup .8s var(--ease) both}
+.box>*:nth-child(2){animation-delay:.12s}.box>*:nth-child(3){animation-delay:.2s}.box>*:nth-child(4){animation-delay:.28s}.box>*:nth-child(5){animation-delay:.36s}
+.tabs{background:rgba(255,255,255,.1);padding:4px;border-radius:99px}
+.tabs .btn{box-shadow:none}.tabs .btn.ghost{background:transparent;border:0;color:var(--mu)}
+.hero>*{animation:fup .9s var(--ease) both}.hero>*:nth-child(2){animation-delay:.15s}
+.hero h2{background:linear-gradient(90deg,var(--tx),var(--p) 60%,var(--m));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em}
+.cat,.card{animation:fup .7s var(--ease) both}
+.cat:nth-child(2){animation-delay:.06s}.cat:nth-child(3){animation-delay:.12s}.cat:nth-child(4){animation-delay:.18s}.cat:nth-child(5){animation-delay:.24s}.cat:nth-child(6){animation-delay:.3s}
+.card{animation-delay:calc(var(--i,0)*50ms)}
+.bump{display:inline-block;animation:bmp .45s var(--ease)}@keyframes bmp{50%{transform:scale(1.7)}}
+#toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,140px);padding:10px 22px;border-radius:99px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid var(--ln);z-index:50;transition:transform .5s var(--ease);pointer-events:none}
+#toast.on{transform:translate(-50%,0)}
+#modal{padding:0;place-items:end center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#modal>div{border-radius:30px 30px 0 0;animation:sheet .6s var(--ease) both;padding-top:32px;position:relative;max-height:88vh;background:rgba(36,16,70,.86)}
+#modal>div::before{content:"";position:absolute;top:10px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:rgba(255,255,255,.35)}
+@keyframes sheet{from{transform:translateY(100%)}}
+#modal.peek{background:rgba(10,4,24,.05);-webkit-backdrop-filter:none;backdrop-filter:none}
+.err{color:#ffb3c8}
 </style>
 </head>
 <body>
 
-<div id="auth"><div class="box glass">
+<div class="aurora"><i></i><i></i><i></i></div>
+<div id="auth"><div class="decor" id="decor"></div><div class="box glass">
   <h1 class="shopname">كوزمتك امير</h1>
   <p class="sub">جمالچ يبدي من هنا</p>
-  <div class="tabs"><button class="btn" data-a="tab" data-t="in">تسجيل دخول</button><button class="btn ghost" data-a="tab" data-t="up">حساب جديد</button></div>
+  <div class="tabs"><button class="btn" data-a="tab" data-t="in">دخول</button><button class="btn ghost" data-a="tab" data-t="up">سوّي حساب</button></div>
   <div id="fIn">
-    <label>رقم الموبايل أو اسم المستخدم</label><input id="liP" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
-    <label>الرمز</label><input id="liW" type="password" autocomplete="current-password" autocapitalize="none" enterkeyhint="go">
+    <label>رقم موبايلچ أو اسم المستخدم</label><input id="liP" maxlength="40" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
+    <label>الرمز السري</label><input id="liW" maxlength="64" type="password" autocomplete="current-password" autocapitalize="none" enterkeyhint="go">
     <div class="err" id="e1"></div><button class="btn" style="width:100%" data-a="login">دخول</button>
   </div>
   <div id="fUp" class="hide">
-    <label>الاسم</label><input id="suN" autocomplete="name">
-    <label>رقم الموبايل</label><input id="suP" type="tel" inputmode="tel" autocomplete="tel" placeholder="07xxxxxxxxx">
-    <label>الرمز (4 خانات أو أكثر)</label><input id="suW" type="password" autocomplete="new-password" autocapitalize="none">
-    <label>العنوان</label><input id="suA" placeholder="المحافظة، المنطقة، أقرب نقطة دالة">
-    <div class="err" id="e2"></div><button class="btn" style="width:100%" data-a="signup">إنشاء الحساب</button>
+    <label>اسمچ</label><input id="suN" maxlength="40" autocomplete="name">
+    <label>رقم موبايلچ</label><input id="suP" maxlength="15" type="tel" inputmode="tel" autocomplete="tel" placeholder="07xxxxxxxxx">
+    <label>الرمز السري (6 خانات أو أكثر)</label><input id="suW" maxlength="64" type="password" autocomplete="new-password" autocapitalize="none">
+    <label>عنوانچ</label><input id="suA" maxlength="150" placeholder="المحافظة، المنطقة، أقرب نقطة دالّة">
+    <div class="err" id="e2"></div><button class="btn" style="width:100%" data-a="signup">سوّي الحساب</button>
   </div>
+  <div id="fSetup" class="hide"><p style="color:var(--mu);margin-top:0">إعداد حساب الإدارة (أول مرة بس)</p>
+    <label>اسم المستخدم</label><input id="sU" maxlength="30" autocapitalize="none">
+    <label>الرمز السري (6 خانات أو أكثر)</label><input id="sW" type="password" maxlength="64">
+    <label>أكّد الرمز</label><input id="sW2" type="password" maxlength="64">
+    <div class="err" id="e3"></div><button class="btn" style="width:100%" data-a="setup">سوّي حساب الإدارة</button></div>
 </div></div>
 
 <div id="app" class="hide">
@@ -118,10 +193,10 @@ td input,td select{margin:0;padding:5px 8px;min-width:80px}
   <div class="grid" id="grid"></div>
 </main>
 </div>
-<div id="modal" class="hide"><div class="glass" id="mbody"></div></div>
+<div id="toast"></div><div id="modal" class="hide"><div class="glass" id="mbody"></div></div>
 
 <script>
-const KEY="kamir_db_v1",SK="kamir_session";
+const KEY="kamir_db_v2",SK="kamir_session2";
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ad=t=>String(t).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
@@ -135,12 +210,22 @@ const CATS=[
 {k:"nails",n:"الأظافر",c:"c-nails",s:'<rect x="28" y="6" width="8" height="10" rx="2" fill="#fff"/><rect x="26" y="14" width="12" height="14" rx="3" fill="#2a1030"/><rect x="18" y="28" width="28" height="28" rx="8" fill="#ff5fa2"/>'},
 {k:"perf",n:"العطور",c:"c-perf",s:'<rect x="24" y="10" width="14" height="8" rx="2" fill="#ffd166"/><rect x="28" y="17" width="6" height="12" fill="#fff"/><rect x="16" y="28" width="30" height="28" rx="9" fill="#b388ff"/><g class="mist" opacity="0"><circle cx="48" cy="14" r="2" fill="#fff"/><circle cx="55" cy="21" r="2.5" fill="#fff"/><circle cx="50" cy="28" r="1.8" fill="#fff"/></g>'},
 {k:"skin",n:"العناية بالبشرة",c:"c-skin",s:'<g class="lid"><rect x="14" y="12" width="36" height="11" rx="4" fill="#ffd166"/></g><rect x="12" y="24" width="40" height="32" rx="9" fill="#6ee7d8"/><g class="spk" opacity="0"><path d="M54 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/></g>'}];
-const catName=k=>(CATS.find(c=>c.k==k)||{}).n||"";
-const readImg=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*m;c.height=im.height*m;c.getContext("2d").drawImage(im,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.78))};im.onerror=()=>r("");im.src=fr.result};fr.onerror=()=>r("");fr.readAsDataURL(f)});
+const cl=k=>(db&&db.set.cn[k])||(CATS.find(c=>c.k==k)||{}).n||"";
+const catName=k=>cl(k);
+const readImg=(f,mx)=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(1,(mx||720)/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*m;c.height=im.height*m;c.getContext("2d").drawImage(im,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.78))};im.onerror=()=>r("");im.src=fr.result};fr.onerror=()=>r("");fr.readAsDataURL(f)});
+const FONTS=[["Lalezar","لاليزار"],["Reem Kufi","ريم كوفي"],["Aref Ruqaa","عارف رقعة"],["Rakkas","رقّاص"],["Marhey","مرحي"],["Changa","شنقا"],["El Messiri","المسيري"],["Lemonada","ليمونادا"],["Cairo","القاهرة"],["Tajawal","تجوال"],["Almarai","المرعي"],["IBM Plex Sans Arabic","IBM Plex"]];
+const UID={bg:"#170b2e",tx:"#fff3fb",m:"#6ee7d8",radius:20,ns:100,nf:"Lalezar",hf:"Reem Kufi",bf:"IBM Plex Sans Arabic",na:"wave",ha:"carousel",sp:3.8,ca:"auto",bt:"pill",bgImg:"",tSub:"جمالچ يبدي من هنا",tHero:"مكياج وعناية وعطور أصلية، تختارينها وتوصلچ لباب البيت.",tCat:"اختاري القسم"};
+const loaded={};const loadFont=n=>{if(!n||loaded[n])return;loaded[n]=1;const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+n.replace(/ /g,"+")+"&display=swap";document.head.append(l)};
+const enc=new TextEncoder();
+async function hp(pw,salt){try{const k=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]);const b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:120000,hash:"SHA-256"},k,256);return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;const t=salt+pw;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return"f"+(h>>>0).toString(16)}}
+const rs=()=>Array.from(crypto.getRandomValues(new Uint8Array(12))).map(x=>x.toString(16).padStart(2,"0")).join("");
+const sess=u=>{try{localStorage.setItem(SK,JSON.stringify({id:u.id,exp:Date.now()+6048e5}))}catch(e){}};
+let bad=0,lock=0;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1600)}
 function seed(){return{
  set:{name:"كوزمتك امير",p:"#ff5fa2",s:"#b388ff",wa:"9647700000000",
-  ph:["كوني نجمة يومچ بلمسة وحدة","لونچ المفضل ينتظرچ هنا","جمالچ عنوان، وإحنا نكمله","تزيّني مثل ما تحبين، وبدون حدود"],imgs:[]},
- users:[{id:1,role:"admin",name:"الإدارة",phone:"admin",pass:"admin123",addr:"",at:Date.now()}],
+  ph:["خلّي يومچ يلمع بلمسة وحدة","لونچ المفضل ينطرچ هنا","جمالچ عنوان، وإحنا نكمله","تزيّني على كيفچ وبدون حدود"],imgs:[]},
+ users:[],
  prods:[
  {id:1,n:"أحمر شفاه مات",c:"lips",pr:8000,col:"#ff3d8b",img:""},{id:2,n:"ملمع شفاه",c:"lips",pr:6000,col:"#ff9ac7",img:""},
  {id:3,n:"باليت ظلال عيون",c:"eyes",pr:18000,col:"#b388ff",img:""},{id:4,n:"ماسكارا رموش",c:"eyes",pr:7000,col:"#3a2a50",img:""},
@@ -148,13 +233,18 @@ function seed(){return{
  {id:7,n:"طلاء أظافر لامع",c:"nails",pr:4000,col:"#ff5fa2",img:""},{id:8,n:"عطر زهري 50 مل",c:"perf",pr:30000,col:"#d9a6ff",img:""},
  {id:9,n:"سيروم فيتامين سي",c:"skin",pr:22000,col:"#6ee7d8",img:""},{id:10,n:"مرطب يومي",c:"skin",pr:12000,col:"#a9f0e6",img:""}]};}
 let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
-db.orders=db.orders||[];db.set.imgs=db.set.imgs||[];
+db.orders=db.orders||[];db.set.imgs=db.set.imgs||[];db.set.ui=Object.assign({},UID,db.set.ui||{});db.set.cn=db.set.cn||{};db.set.ci=db.set.ci||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert("المساحة امتلأت، قلّلي عدد الصور.")}};
 let me=null,cat="all",cart={},tab="p",ti,ti2;
-try{const id=+localStorage.getItem(SK);me=db.users.find(u=>u.id==id)||null}catch(e){}
+try{const q=JSON.parse(localStorage.getItem(SK)||"null");if(q&&q.exp>Date.now())me=db.users.find(u=>u.id==q.id)||null}catch(e){}
 
-function theme(){const r=document.documentElement.style;r.setProperty("--p",db.set.p);r.setProperty("--s",db.set.s);
- document.querySelectorAll(".shopname").forEach(e=>e.innerHTML=nameHtml());document.title=db.set.name}
+function theme(){const u=db.set.ui,h=document.documentElement,r=h.style;
+ r.setProperty("--p",db.set.p);r.setProperty("--s",db.set.s);r.setProperty("--m",u.m);r.setProperty("--bg",u.bg);r.setProperty("--tx",u.tx);
+ r.setProperty("--r",u.radius+"px");r.setProperty("--ns",u.ns/100);r.setProperty("--br",{pill:"99px",soft:"12px",sharp:"4px"}[u.bt]||"99px");
+ [u.nf,u.hf,u.bf].forEach(loadFont);r.setProperty("--nf",'"'+u.nf+'"');r.setProperty("--hf",'"'+u.hf+'"');r.setProperty("--bf",'"'+u.bf+'"');
+ r.setProperty("--bgi",u.bgImg?'url("'+u.bgImg+'")':"none");h.dataset.na=u.na;h.dataset.ca=u.ca;
+ document.querySelectorAll(".shopname").forEach(e=>e.innerHTML=nameHtml());document.title=db.set.name;
+ $(".box .sub").textContent=u.tSub;$(".hero p").textContent=u.tHero;$("h3.sec").textContent=u.tCat}
 function portrait(i){
  const d=[
  `<defs><linearGradient id="a0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ab8"/><stop offset="1" stop-color="#5b2bd9"/></linearGradient><linearGradient id="l0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#c2175f"/></linearGradient><radialGradient id="h0"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="200" height="260" fill="url(#a0)"/><circle cx="100" cy="130" r="95" fill="url(#h0)"/><path d="M38 134C60 100 86 106 100 120C114 106 140 100 162 134C140 140 120 142 100 140C80 142 60 140 38 134Z" fill="url(#l0)"/><path d="M38 134C60 140 80 142 100 140C120 142 140 140 162 134C152 176 126 192 100 192C74 192 48 176 38 134Z" fill="url(#l0)"/><path d="M38 134C62 142 80 144 100 142C120 144 138 142 162 134" stroke="#7a0a3a" stroke-width="2" fill="none"/><ellipse cx="86" cy="164" rx="20" ry="7" fill="#fff" opacity=".45"/>`,
@@ -164,19 +254,19 @@ function portrait(i){
 
 function view(){
  const on=!!me;$("#auth").classList.toggle("hide",on);$("#app").classList.toggle("hide",!on);
- if(!on)return;
- $("#hi").textContent="أهلاً "+me.name;$("#adm").classList.toggle("hide",me.role!="admin");
- $("#faces").innerHTML=[0,1,2].map(i=>{const u=db.set.imgs[i];return`<div class="face" data-p="${i}">${u?`<img src="${esc(u)}" alt="">`:portrait(i)}</div>`}).join("");clearInterval(ti2);ti2=setInterval(()=>{document.querySelectorAll(".face").forEach(f=>f.dataset.p=(+f.dataset.p+1)%3)},3800);
+ if(!on){authInit();return}
+ $("#hi").textContent="هلا "+me.name;$("#adm").classList.toggle("hide",me.role!="admin");
+ $("#faces").innerHTML=[0,1,2].map(i=>{const u=db.set.imgs[i];return`<div class="face" data-p="${i}">${u?`<img src="${esc(u)}" alt="">`:portrait(i)}</div>`}).join("");clearInterval(ti2);$("#faces").dataset.ha=db.set.ui.ha;if(db.set.ui.ha=="carousel"||db.set.ui.ha=="fade")ti2=setInterval(()=>{document.querySelectorAll(".face").forEach(f=>f.dataset.p=(+f.dataset.p+1)%3)},db.set.ui.sp*1000);
  let k=0;const ph=db.set.ph.length?db.set.ph:[""];const h=$("#ph");h.textContent=ph[0];clearInterval(ti);
  ti=setInterval(()=>{h.style.opacity=0;setTimeout(()=>{k=(k+1)%ph.length;h.textContent=ph[k];h.style.opacity=1},600)},4500);
- $("#cats").innerHTML=CATS.map(c=>`<button class="cat ${c.c}" data-a="cat" data-k="${c.k}" aria-pressed="${cat==c.k}"><svg viewBox="0 0 64 64">${c.s}</svg><span>${c.n}</span></button>`).join("");
+ $("#cats").innerHTML=CATS.map(c=>`<button class="cat ${c.c}" data-a="cat" data-k="${c.k}" aria-pressed="${cat==c.k}"><div class="ico">${db.set.ci[c.k]?`<img class="cimg" src="${esc(db.set.ci[c.k])}" alt="">`:`<svg viewBox="0 0 64 64">${c.s}</svg>`}</div><span>${esc(cl(c.k))}</span></button>`).join("");$("#cats").className="cats"+(db.set.ui.ca=="auto"?"":" gen");
  grid();cartN()}
 function grid(){
  $("#ptitle").textContent=cat=="all"?"كل المنتجات":catName(cat);
  const L=db.prods.filter(p=>cat=="all"||p.c==cat);
- $("#grid").innerHTML=L.length?L.map(p=>`<article class="card glass"><div class="th" style="background:${esc(p.col)}">${p.img?`<img src="${esc(p.img)}" alt="">`:"<i></i>"}</div><b>${esc(p.n)}</b><div class="r"><span class="pr">${fmt(p.pr)}</span><button class="btn sm" data-a="add" data-id="${p.id}">أضيفي</button></div></article>`).join(""):'<p>ماكو منتجات بهذا القسم هسه.</p>'}
+ $("#grid").innerHTML=L.length?L.map((p,i)=>`<article class="card glass" style="--i:${i}"><div class="th" style="background:${esc(p.col)}">${p.img?`<img src="${esc(p.img)}" alt="">`:"<i></i>"}</div><b>${esc(p.n)}</b><div class="r"><span class="pr">${fmt(p.pr)}</span><button class="btn sm" data-a="add" data-id="${p.id}">ضيفي</button></div></article>`).join(""):'<p>ماكو منتجات بهذا القسم هسه.</p>'}
 const cartN=()=>$("#cn").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
-function modal(h){$("#mbody").innerHTML=h;$("#modal").classList.remove("hide")}
+function modal(h){$("#mbody").innerHTML=h;$("#modal").classList.remove("hide");$("#modal").classList.remove("peek")}
 const close=()=>$("#modal").classList.add("hide");
 const X='<button class="btn sm ghost" data-a="close" style="float:left">إغلاق</button>';
 
@@ -185,82 +275,130 @@ function showCart(){
  const rows=ids.map(i=>{const p=db.prods.find(p=>p.id==i),q=cart[i];sum+=p.pr*q;ln.push(`• ${p.n} × ${q} = ${fmt(p.pr*q)}`);
   return`<div class="row"><span>${esc(p.n)}<br><small>${fmt(p.pr)}</small></span><span><button class="btn sm ghost" data-a="q" data-id="${i}" data-d="1">+</button> ${q} <button class="btn sm ghost" data-a="q" data-id="${i}" data-d="-1">−</button></span></div>`}).join("");
  const msg=`هلا، أريد أطلب من ${db.set.name}:\n${ln.join("\n")}\nالمجموع: ${fmt(sum)}\nالاسم: ${me.name}\nالموبايل: ${me.phone}\nالعنوان: ${me.addr}`;
- modal(`${X}<h3>سلتك</h3>${rows||'<p>السلة فارغة.</p>'}<div class="row"><b>المجموع</b><b>${fmt(sum)}</b></div>${ids.length?'<button class="btn" style="width:100%;margin-top:12px" data-a="buy">تأكيد الشراء</button>':""}`)}
+ modal(`${X}<h3>سلّتچ</h3>${rows||'<p>السلة فارغة، ضيفي شي حلو.</p>'}<div class="row"><b>المجموع</b><b>${fmt(sum)}</b></div>${ids.length?'<button class="btn" style="width:100%;margin-top:12px" data-a="buy">إتمام الشراء</button>':""}`)}
 
 function admin(){
  const T=(k,n)=>`<button class="btn sm ${tab==k?"":"ghost"}" data-a="atab" data-t="${k}">${n}</button>`;
  let b="";
- if(tab=="p"){b=`<h3>إضافة منتج</h3><div class="sw2"><div><label>الاسم</label><input id="nn"></div><div><label>السعر (دينار)</label><input id="np" type="number"></div>
- <div><label>القسم</label><select id="nc">${CATS.map(c=>`<option value="${c.k}">${c.n}</option>`).join("")}</select></div><div><label>صورة من الجهاز (اختياري)</label><input id="ni" type="file" accept="image/*"></div></div>
- <button class="btn sm" data-a="addp">إضافة</button><h3 style="margin-top:16px">المنتجات</h3><div style="overflow:auto"><table>${db.prods.map(p=>`<tr><td><input data-f="n" data-id="${p.id}" value="${esc(p.n)}"></td><td><input type="number" data-f="pr" data-id="${p.id}" value="${p.pr}"></td><td><select data-f="c" data-id="${p.id}">${CATS.map(c=>`<option value="${c.k}" ${c.k==p.c?"selected":""}>${c.n}</option>`).join("")}</select></td><td>${p.img?`<img src="${esc(p.img)}" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:8px;vertical-align:middle"> <button class="btn sm ghost" data-a="clrp" data-id="${p.id}">إزالة</button>`:""}<input type="file" accept="image/*" data-pf="${p.id}" style="min-width:150px"></td><td><button class="btn sm ghost" data-a="delp" data-id="${p.id}">حذف</button></td></tr>`).join("")}</table></div>`}
+ if(tab=="p"){b=`<h3>ضيف منتج</h3><div class="sw2"><div><label>الاسم</label><input id="nn"></div><div><label>السعر (دينار)</label><input id="np" type="number"></div>
+ <div><label>القسم</label><select id="nc">${CATS.map(c=>`<option value="${c.k}">${esc(cl(c.k))}</option>`).join("")}</select></div><div><label>صورة من الجهاز (اختياري)</label><input id="ni" type="file" accept="image/*"></div></div>
+ <button class="btn sm" data-a="addp">إضافة</button><h3 style="margin-top:16px">المنتجات</h3><div style="overflow:auto"><table>${db.prods.map(p=>`<tr><td><input data-f="n" data-id="${p.id}" value="${esc(p.n)}"></td><td><input type="number" data-f="pr" data-id="${p.id}" value="${p.pr}"></td><td><select data-f="c" data-id="${p.id}">${CATS.map(c=>`<option value="${c.k}" ${c.k==p.c?"selected":""}>${esc(cl(c.k))}</option>`).join("")}</select></td><td>${p.img?`<img src="${esc(p.img)}" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:8px;vertical-align:middle"> <button class="btn sm ghost" data-a="clrp" data-id="${p.id}">إزالة</button>`:""}<input type="file" accept="image/*" data-pf="${p.id}" style="min-width:150px"></td><td><button class="btn sm ghost" data-a="delp" data-id="${p.id}">حذف</button></td></tr>`).join("")}</table></div>`}
  if(tab=="u"){const U=db.users.filter(u=>u.role!="admin");b=`<h3>الزبائن (${U.length})</h3><div style="overflow:auto"><table><tr><th>الاسم</th><th>الموبايل</th><th>العنوان</th><th>التسجيل</th></tr>${U.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.phone)}</td><td>${esc(u.addr)}</td><td>${new Date(u.at).toLocaleDateString("ar-IQ")}</td></tr>`).join("")||'<tr><td colspan="4">ماكو زبائن بعد.</td></tr>'}</table></div>`}
+ if(tab=="d"){const u=db.set.ui,o=(a,v)=>a.map(x=>`<option value="${x[0]}" ${x[0]==v?"selected":""}>${x[1]}</option>`).join("");
+ b=`<p style="margin:0 0 8px;color:var(--mu)">التغييرات تبين مباشرة بالموقع من فوك.</p>
+ <h3>الألوان</h3><div class="sw2" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
+ <div><label>اللون الأول</label><input type="color" data-u="p" value="${db.set.p}"></div>
+ <div><label>اللون الثاني</label><input type="color" data-u="s" value="${db.set.s}"></div>
+ <div><label>اللون الثالث</label><input type="color" data-u="m" value="${u.m}"></div>
+ <div><label>الخلفية</label><input type="color" data-u="bg" value="${u.bg}"></div>
+ <div><label>لون الكتابة</label><input type="color" data-u="tx" value="${u.tx}"></div></div>
+ <label>صورة خلفية (اختياري)</label><input type="file" accept="image/*" data-bf="1">${u.bgImg?`<button class="btn sm ghost" data-a="clrbg">إزالة الخلفية</button>`:""}
+ <h3 style="margin-top:12px">الخطوط والشكل</h3><div class="sw2">
+ <div><label>خط اسم المحل</label><select data-u="nf">${o(FONTS,u.nf)}</select></div>
+ <div><label>خط العناوين</label><select data-u="hf">${o(FONTS,u.hf)}</select></div>
+ <div><label>خط النصوص</label><select data-u="bf">${o(FONTS,u.bf)}</select></div>
+ <div><label>شكل الأزرار</label><select data-u="bt">${o([["pill","دائري"],["soft","ناعم"],["sharp","حاد"]],u.bt)}</select></div>
+ <div><label>حجم اسم المحل</label><input type="range" min="60" max="170" data-u="ns" data-n="1" value="${u.ns}"></div>
+ <div><label>استدارة الزوايا</label><input type="range" min="0" max="40" data-u="radius" data-n="1" value="${u.radius}"></div></div>
+ <h3 style="margin-top:12px">الحركة</h3><div class="sw2">
+ <div><label>حركة اسم المحل</label><select data-u="na">${o([["wave","تموج مع لمعان"],["shine","لمعان فقط"],["glow","توهج"],["pulse","نبض"],["none","بدون"]],u.na)}</select></div>
+ <div><label>حركة صور الواجهة</label><select data-u="ha">${o([["carousel","دوّار ثلاثي الأبعاد"],["fade","تلاشي"],["float","عائمة"],["none","ثابتة"]],u.ha)}</select></div>
+ <div><label>حركة أقسام المكياج</label><select data-u="ca">${o([["auto","حسب كل أداة"],["lift","ارتفاع"],["pulse","نبض"],["spin","دوران"],["bounce","قفز"],["shake","اهتزاز"],["swing","تأرجح"],["none","بدون"]],u.ca)}</select></div>
+ <div><label>سرعة تبديل الصور</label><input type="range" min="2" max="10" step=".5" data-u="sp" data-n="1" value="${u.sp}"></div></div>
+ <h3 style="margin-top:12px">النصوص</h3>
+ <label>الجملة تحت اسم المحل بصفحة الدخول</label><input data-u="tSub" value="${esc(u.tSub)}">
+ <label>نص الواجهة الرئيسية</label><textarea rows="2" data-u="tHero">${esc(u.tHero)}</textarea>
+ <label>عنوان الأقسام</label><input data-u="tCat" value="${esc(u.tCat)}">
+ <h3 style="margin-top:12px">الأقسام (الاسم والأيقونة)</h3>${CATS.map(c=>`<div class="row"><input data-cn="${c.k}" value="${esc(cl(c.k))}" style="margin:0;flex:1"><span style="display:flex;gap:6px;align-items:center">${db.set.ci[c.k]?`<img src="${esc(db.set.ci[c.k])}" alt="" style="width:34px;height:34px;border-radius:8px;object-fit:cover"><button class="btn sm ghost" data-a="clrc" data-k="${c.k}">إزالة</button>`:""}<input type="file" accept="image/*" data-cf="${c.k}" style="width:140px;margin:0"></span></div>`).join("")}
+ <button class="btn ghost" style="margin-top:14px" data-a="rstd">إرجاع التصميم الأصلي</button>`}
  if(tab=="o"){b=`<h3>الطلبات (${db.orders.length})</h3><div style="overflow:auto"><table><tr><th>رقم</th><th>الزبونة</th><th>الموبايل</th><th>المجموع</th><th>التاريخ</th></tr>${db.orders.slice().reverse().map(o=>`<tr><td>${o.no}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td>${fmt(o.total)}</td><td>${new Date(o.at).toLocaleDateString("ar-IQ")}</td></tr>`).join("")||'<tr><td colspan="5">ماكو طلبات بعد.</td></tr>'}</table></div>`}
- if(tab=="s"){const s=db.set;b=`<div class="sw2"><div><label>اسم المحل</label><input id="sn" value="${esc(s.name)}"></div><div><label>واتساب (دولي بدون +)</label><input id="sw" value="${esc(s.wa)}"></div>
- <div><label>اللون الأول</label><input id="s1" type="color" value="${s.p}"></div><div><label>اللون الثاني</label><input id="s2" type="color" value="${s.s}"></div></div>
+ if(tab=="s"){const s=db.set;b=`<div class="sw2"><div><label>اسم المحل</label><input id="sn" value="${esc(s.name)}"></div><div><label>رقم واتساب المحل (مثل 07701234567)</label><input id="sw" value="${esc(s.wa)}"></div>
+ </div>
  <label>عبارات الواجهة (كل سطر عبارة)</label><textarea id="sp" rows="4">${esc(s.ph.join("\n"))}</textarea>
  <label>صور العرض بالواجهة (اختاري 3 صور من المعرض)</label><div class="sw2" style="grid-template-columns:repeat(3,1fr)">${[0,1,2].map(i=>`<div>${s.imgs[i]?`<img src="${esc(s.imgs[i])}" alt="" style="width:100%;aspect-ratio:200/260;object-fit:cover;border-radius:12px">`:`<div style="aspect-ratio:200/260;border-radius:12px;background:var(--gl);display:grid;place-items:center;color:var(--mu)">افتراضي</div>`}<input type="file" accept="image/*" data-mf="${i}">${s.imgs[i]?`<button class="btn sm ghost" data-a="clrm" data-i="${i}">إزالة</button>`:""}</div>`).join("")}</div>
  <label>رمز جديد للإدارة (اتركه فارغاً بدون تغيير)</label><input id="sa" type="password"><button class="btn" data-a="sets">حفظ</button>`}
- modal(`${X}<h3>لوحة الإدارة</h3><div style="display:flex;gap:6px;margin:10px 0">${T("p","المنتجات")}${T("u","الزبائن")}${T("o","الطلبات")}${T("s","الموقع والألوان")}</div>${b}`)}
+ modal(`${X}<h3>لوحة الإدارة</h3><div style="display:flex;gap:6px;margin:10px 0">${T("p","المنتجات")}${T("u","الزبائن")}${T("d","التصميم والحركة")}${T("o","الطلبات")}${T("s","الإعدادات")}</div>${b}`);$("#modal").classList.toggle("peek",tab=="d")}
 
-function voucher(o){
- const ln=o.items.map(x=>`• ${x.n} × ${x.q} = ${fmt(x.q*x.pr)}`).join("\n");
- const msg=`هلا، أريد أكمل طلبي من ${db.set.name}\nقسيمة رقم ${o.no}\n${ln}\nالمجموع: ${fmt(o.total)}\nالاسم: ${o.name}\nالموبايل: ${o.phone}\nالعنوان: ${o.addr}`;
- window.cur=o;
- modal(`${X}<div class="vch"><div class="shopname" style="font-size:2.8rem;text-align:center">${nameHtml()}</div><p style="text-align:center;color:var(--mu);margin:0">قسيمة شراء رقم ${o.no}<br>${new Date(o.at).toLocaleString("ar-IQ")}</p><hr style="border:0;border-top:2px dashed var(--ln);margin:12px 0"><p style="margin:0">${esc(o.name)}<br>${esc(o.phone)}<br>${esc(o.addr)}</p><hr style="border:0;border-top:2px dashed var(--ln);margin:12px 0">${o.items.map(x=>`<div class="row"><span>${esc(x.n)} × ${x.q}</span><span>${fmt(x.q*x.pr)}</span></div>`).join("")}<div class="row"><b>المجموع</b><b class="pr">${fmt(o.total)}</b></div><p style="text-align:center;margin:12px 0 0">شكراً لثقتچ، نوّرتينا</p></div><div style="display:grid;gap:8px;margin-top:14px"><button class="btn" data-a="saverc">حفظ قسيمة الشراء</button><a class="btn ghost" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${esc(db.set.wa)}?text=${encodeURIComponent(msg)}">إرسال الطلب بواتساب</a></div>`)}
-if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
-async function saveVoucher(o){
- try{await document.fonts.load("40px Lalezar");await document.fonts.load('600 26px "IBM Plex Sans Arabic"')}catch(e){}
+const waNum=()=>{let n=nd(db.set.wa).replace(/\D/g,"");if(n.startsWith("0"))n="964"+n.slice(1);return n};
+const waOk=()=>{const n=waNum();return n.length>=12&&n!="9647700000000"};
+const orderMsg=o=>"🌸 طلب جديد من "+db.set.name+"\nقسيمة رقم: "+o.no+"\n\n"+o.items.map(x=>"• "+x.n+" × "+x.q+" = "+fmt(x.q*x.pr)).join("\n")+"\n\nالمجموع: "+fmt(o.total)+"\n\nالاسم: "+o.name+"\nالموبايل: "+o.phone+"\nالعنوان: "+o.addr;
+const waUrl=o=>"https://wa.me/"+waNum()+"?text="+encodeURIComponent(orderMsg(o));
+function voucher(o){window.cur=o;const ok=waOk(),hr='<hr style="border:0;border-top:2px dashed var(--ln);margin:12px 0">';
+ modal(`${X}<div class="vch"><div class="shopname" style="font-size:2.8rem;text-align:center">${nameHtml()}</div><p style="text-align:center;color:var(--mu);margin:0">قسيمة شراء رقم ${o.no}<br>${new Date(o.at).toLocaleString("ar-IQ")}</p>${hr}<p style="margin:0">${esc(o.name)}<br>${esc(o.phone)}<br>${esc(o.addr)}</p>${hr}${o.items.map(x=>`<div class="row"><span>${esc(x.n)} × ${x.q}</span><span>${fmt(x.q*x.pr)}</span></div>`).join("")}<div class="row"><b>المجموع</b><b class="pr">${fmt(o.total)}</b></div><p style="text-align:center;margin:12px 0 0">شكراً على ثقتچ، نوّرتينا</p></div>
+ <p style="text-align:center;margin:12px 0 0;color:${ok?"var(--m)":"#ffb3c8"}">${ok?"انفتح الواتساب برسالة الطلب، اضغطي إرسال حتى توصل القسيمة للمحل. ونسخة من القسيمة انحفظت عندچ.":"رقم واتساب المحل مو مضبوط. طلبچ انحفظ، بس ما كدرنا نفتح الواتساب."}</p>
+ <div style="display:grid;gap:8px;margin-top:14px"><button class="btn" data-a="saverc">حفظ القسيمة صورة</button>${ok?`<a class="btn ghost" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${esc(waUrl(o))}">إرسال الطلب للمحل بواتساب</a>`:""}</div>`)}
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
+async function saveVoucher(o,auto){
+ try{await document.fonts.load('40px "'+db.set.ui.nf+'"');await document.fonts.load('600 26px "IBM Plex Sans Arabic"')}catch(e){}
  const W=900,H=620+o.items.length*56,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.direction="rtl";
  let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#2a0f4d");g.addColorStop(1,"#170b2e");x.fillStyle=g;x.fillRect(0,0,W,H);
  g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,db.set.p);g.addColorStop(1,db.set.s);
  x.beginPath();x.roundRect(30,30,W-60,H-60,36);x.fillStyle="rgba(255,255,255,.07)";x.fill();x.lineWidth=5;x.strokeStyle=g;x.setLineDash([18,12]);x.stroke();x.setLineDash([]);
  const F='"IBM Plex Sans Arabic",Tahoma,sans-serif',L=(y)=>{x.strokeStyle="rgba(255,255,255,.3)";x.lineWidth=2;x.setLineDash([10,8]);x.beginPath();x.moveTo(70,y);x.lineTo(W-70,y);x.stroke();x.setLineDash([])};
- x.textAlign="center";x.fillStyle=g;x.font='100px Lalezar,"Reem Kufi",sans-serif';x.fillText(db.set.name,W/2,175,W-160);
+ x.textAlign="center";x.fillStyle=g;x.font='100px "'+db.set.ui.nf+'",Lalezar,sans-serif';x.fillText(db.set.name,W/2,175,W-160);
  x.fillStyle="#cbb8e6";x.font="600 30px "+F;x.fillText("قسيمة شراء رقم "+o.no,W/2,240);x.fillText(new Date(o.at).toLocaleString("ar-IQ"),W/2,284);
  L(318);x.textAlign="right";x.fillStyle="#fff3fb";x.font="600 32px "+F;let y=372;
  [o.name+"  "+o.phone,o.addr].forEach(t=>{x.fillText(t,W-80,y,W-160);y+=50});L(y-14);y+=34;
  o.items.forEach(i=>{x.textAlign="right";x.fillText(i.n+" × "+i.q,W-80,y,520);x.textAlign="left";x.fillText(fmt(i.q*i.pr),80,y);y+=56});
  L(y-22);y+=34;x.textAlign="right";x.font="700 38px "+F;x.fillText("المجموع",W-80,y);x.textAlign="left";x.fillStyle="#6ee7d8";x.fillText(fmt(o.total),80,y);
- x.textAlign="center";x.fillStyle="#fff3fb";x.font="600 30px "+F;x.fillText("شكراً لثقتچ، نوّرتينا",W/2,H-70);
+ x.textAlign="center";x.fillStyle="#fff3fb";x.font="600 30px "+F;x.fillText("شكراً على ثقتچ، نوّرتينا",W/2,H-70);
  const b=await new Promise(r=>c.toBlob(r,"image/png")),fn="voucher-"+o.no+".png",f=new File([b],fn,{type:"image/png"});
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:db.set.name});return}catch(e){if(e.name=="AbortError")return}}
+ if(!auto&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:db.set.name});return}catch(e){if(e.name=="AbortError")return}}
  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 const A={
  tab(t){const u=t.dataset.t=="up";$("#fIn").classList.toggle("hide",u);$("#fUp").classList.toggle("hide",!u);
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("ghost",b!=t))},
- login(){const p=nd($("#liP").value).toLowerCase(),w=ad($("#liW").value);const u=db.users.find(u=>String(u.phone).toLowerCase()==p&&u.pass==w);
-  if(!u){$("#e1").textContent="الرقم أو الرمز غير صحيح.";return}me=u;try{localStorage.setItem(SK,u.id)}catch(e){}$("#e1").textContent="";view()},
- signup(){const n=$("#suN").value.trim(),p=nd($("#suP").value).replace(/\D/g,""),w=ad($("#suW").value),a=$("#suA").value.trim(),e=$("#e2");
-  if(!n||p.length<10||w.length<4||!a){e.textContent="عبّي كل الخانات (الموبايل 10 أرقام على الأقل والرمز 4 خانات).";return}
-  if(db.users.some(u=>u.phone==p)){e.textContent="هذا الرقم مسجل من قبل.";return}
-  const u={id:Date.now(),role:"customer",name:n,phone:p,pass:w,addr:a,at:Date.now()};db.users.push(u);save();me=u;try{localStorage.setItem(SK,u.id)}catch(x){}e.textContent="";view()},
+ async login(){const e=$("#e1");if(Date.now()<lock){e.textContent="محاولات هواية، انتظري دقيقة وجرّبي مرة ثانية.";return}
+  const p=nd($("#liP").value).toLowerCase(),w=ad($("#liW").value),u=db.users.find(u=>String(u.phone).toLowerCase()==p);
+  if(!u||await hp(w,u.salt)!=u.hash){if(++bad>=5){lock=Date.now()+6e4;bad=0}e.textContent="الرقم أو الرمز مو صحيح.";return}
+  bad=0;me=u;sess(u);e.textContent="";view()},
+ async signup(){const n=$("#suN").value.trim(),p=nd($("#suP").value).replace(/\D/g,""),w=ad($("#suW").value),a=$("#suA").value.trim(),e=$("#e2");
+  if(!n||p.length<10||w.length<6||!a){e.textContent="عبّي كل الخانات (الموبايل 10 أرقام على الأقل والرمز السري 6 خانات).";return}
+  if(db.users.some(u=>u.phone==p)){e.textContent="هذا الرقم مسجّل من قبل.";return}
+  const salt=rs(),u={id:Date.now(),role:"customer",name:n,phone:p,salt,hash:await hp(w,salt),addr:a,at:Date.now()};db.users.push(u);save();me=u;sess(u);e.textContent="";view()},
+ async setup(){const n=nd($("#sU").value).toLowerCase(),w=ad($("#sW").value),e=$("#e3");if(db.users.some(u=>u.role=="admin"))return;
+  if(n.length<3||w.length<6||w!=ad($("#sW2").value)){e.textContent="اسم المستخدم 3 حروف على الأقل، والرمز 6 خانات ويطابق التأكيد.";return}
+  const salt=rs(),u={id:1,role:"admin",name:"الإدارة",phone:n,salt,hash:await hp(w,salt),addr:"",at:Date.now()};db.users.push(u);save();me=u;sess(u);location.hash="";view()},
  logout(){me=null;cart={};try{localStorage.removeItem(SK)}catch(e){}view()},
  cat(t){cat=cat==t.dataset.k?"all":t.dataset.k;view()},
- add(t){cart[t.dataset.id]=(cart[t.dataset.id]||0)+1;cartN()},
+ add(t){cart[t.dataset.id]=(cart[t.dataset.id]||0)+1;cartN();const b=$("#cn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");toast("انضافت للسلة 🛍️");navigator.vibrate&&navigator.vibrate(12)},
  cart:showCart,close,admin(){tab="p";admin()},
  q(t){cart[t.dataset.id]=Math.max(0,(cart[t.dataset.id]||0)+ +t.dataset.d);cartN();showCart()},
  atab(t){tab=t.dataset.t;admin()},
  clrp(t){db.prods.find(p=>p.id==t.dataset.id).img="";save();admin();view()},
  clrm(t){db.set.imgs[+t.dataset.i]="";save();admin();view()},
+ clrbg(){db.set.ui.bgImg="";save();theme();admin()},
+ clrc(t){delete db.set.ci[t.dataset.k];save();view();admin()},
+ rstd(){if(!confirm("إرجاع كل التصميم للشكل الأصلي؟"))return;db.set.ui=Object.assign({},UID);db.set.p="#ff5fa2";db.set.s="#b388ff";db.set.cn={};db.set.ci={};save();theme();view();admin()},
  buy(){const ids=Object.keys(cart).filter(i=>cart[i]>0&&db.prods.find(p=>p.id==i));if(!ids.length)return;
   const items=ids.map(i=>{const p=db.prods.find(p=>p.id==i);return{n:p.n,q:cart[i],pr:p.pr}});
   const o={no:String(Math.floor(100000+Math.random()*900000)),at:Date.now(),name:me.name,phone:me.phone,addr:me.addr,items,total:items.reduce((a,x)=>a+x.q*x.pr,0)};
-  db.orders.push(o);save();cart={};cartN();voucher(o)},
+  db.orders.push(o);save();cart={};cartN();voucher(o);if(waOk())window.open(waUrl(o),"_blank","noopener");saveVoucher(o,true).catch(()=>{})},
  saverc(){saveVoucher(window.cur)},
  async addp(){const n=$("#nn").value.trim(),p=+$("#np").value;if(!n||!p)return;const f=$("#ni").files[0],img=f?await readImg(f):"";
   db.prods.push({id:Date.now(),n,c:$("#nc").value,pr:p,col:db.set.p,img});save();admin();view()},
  delp(t){if(!confirm("حذف المنتج؟"))return;db.prods=db.prods.filter(p=>p.id!=t.dataset.id);save();admin();view()},
- sets(){const s=db.set;s.name=$("#sn").value.trim()||s.name;s.wa=$("#sw").value.trim();s.p=$("#s1").value;s.s=$("#s2").value;
+ async sets(){const s=db.set;s.name=$("#sn").value.trim()||s.name;s.wa=$("#sw").value.trim();
   s.ph=$("#sp").value.split("\n").map(x=>x.trim()).filter(Boolean);
-  const w=$("#sa").value;if(w.length>=4){db.users.find(u=>u.role=="admin").pass=w}save();theme();view();admin()}
+  const w=ad($("#sa").value);if(w.length>=6){me.salt=rs();me.hash=await hp(w,me.salt)}save();theme();view();admin()}
 };
-document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(t&&A[t.dataset.a])A[t.dataset.a](t);else if(e.target.id=="modal")close()});
-document.addEventListener("change",async e=>{const d=e.target.dataset;
- if(d.pf||d.mf){const file=e.target.files[0];if(!file)return;const img=await readImg(file);if(!img)return;
-  if(d.pf){db.prods.find(p=>p.id==d.pf).img=img}else{if($("#sn"))A.sets();db.set.imgs[+d.mf]=img}save();view();admin();return}
+const ADM=["admin","atab","addp","delp","clrp","clrm","clrbg","clrc","rstd","sets"],isA=()=>!!(me&&me.role=="admin");
+document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(t&&A[t.dataset.a]){if(ADM.includes(t.dataset.a)&&!isA())return;A[t.dataset.a](t)}else if(e.target.id=="modal")close()});
+document.addEventListener("change",async e=>{const d=e.target.dataset;if(!isA())return;
+ if(d.pf||d.mf||d.bf||d.cf){const file=e.target.files[0];if(!file)return;const img=await readImg(file,d.bf?1280:720);if(!img)return;
+  if(d.pf){db.prods.find(p=>p.id==d.pf).img=img}else if(d.bf){db.set.ui.bgImg=img}else if(d.cf){db.set.ci[d.cf]=img}else{if($("#sn"))await A.sets();db.set.imgs[+d.mf]=img}save();theme();view();admin();return}
  const f=d.f;if(!f)return;const p=db.prods.find(p=>p.id==e.target.dataset.id);
  if(p){p[f]=f=="pr"?+e.target.value:e.target.value;save();view()}});
+let sv;const later=()=>{clearTimeout(sv);sv=setTimeout(save,400)};
+document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(!isA())return;
+ if(d.u){const k=d.u,v=d.n?+t.value:t.value;if(k=="p"||k=="s")db.set[k]=v;else db.set.ui[k]=v;theme();if(["ha","sp","ca"].includes(k))view();later()}
+ else if(d.cn){const v=t.value.trim();if(v)db.set.cn[d.cn]=v;else delete db.set.cn[d.cn];view();later()}});
 document.addEventListener("keydown",e=>{if(e.key=="Escape")close();if(e.key=="Enter"&&e.target.tagName=="INPUT"){if(e.target.closest("#fIn"))A.login();else if(e.target.closest("#fUp"))A.signup()}});
+function authInit(){const su=!db.users.some(u=>u.role=="admin")&&location.hash=="#setup";
+ $("#fSetup").classList.toggle("hide",!su);$(".tabs").classList.toggle("hide",su);if(su){$("#fIn").classList.add("hide");$("#fUp").classList.add("hide")}}
+let tp=0,tt=0;document.querySelector(".box h1").addEventListener("click",()=>{const n=Date.now();tp=n-tt<2500?tp+1:1;tt=n;if(tp>=5&&!db.users.some(u=>u.role=="admin")){location.hash="#setup"}});
+window.addEventListener("hashchange",()=>{if(!me)view()});
+$("#decor").innerHTML=CATS.map((c,i)=>{const P=[["7%","9%"],["78%","7%"],["9%","68%"],["82%","63%"],["44%","2%"],["47%","86%"]][i];return`<span class="fl" style="--x:${P[0]};--y:${P[1]};--d:-${i*1.3}s;--t:${5+i}s"><svg viewBox="0 0 64 64">${c.s}</svg></span>`}).join("");
 theme();view();
 </script>
 </body>
