@@ -153,7 +153,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
 <div class="aurora"><i></i><i></i><i></i></div>
 <div id="auth"><div class="decor" id="decor"></div><div class="box glass">
   <h1 class="shopname">كوزمتك امير</h1>
-  <p class="sub">جمالچ يبدي من هنا</p>
+  <p class="sub">جمالچ يبدي من يمنة </p>
   <div class="tabs"><button class="btn" data-a="tab" data-t="in">دخول</button><button class="btn ghost" data-a="tab" data-t="up">سوّي حساب</button></div>
   <div id="fIn">
     <label>رقم موبايلچ أو اسم المستخدم</label><input id="liP" maxlength="40" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
@@ -161,7 +161,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
     <div class="err" id="e1"></div><button class="btn" style="width:100%" data-a="login">دخول</button>
   </div>
   <div id="fUp" class="hide">
-    <label>اسمچ</label><input id="suN" maxlength="40" autocomplete="name">
+    <label>اسمكچ</label><input id="suN" maxlength="40" autocomplete="name">
     <label>رقم موبايلچ</label><input id="suP" maxlength="15" type="tel" inputmode="tel" autocomplete="tel" placeholder="07xxxxxxxxx">
     <label>الرمز السري (6 خانات أو أكثر)</label><input id="suW" maxlength="64" type="password" autocomplete="new-password" autocapitalize="none">
     <label>عنوانچ</label><input id="suA" maxlength="150" placeholder="المحافظة، المنطقة، أقرب نقطة دالّة">
@@ -176,10 +176,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
 
 <div id="app" class="hide">
 <header><div class="wrap">
-  <div class="logo shopname">كوزمتك امير</div>
+  <div class="logo shopname">كوزمتك امير الزبيدي </div>
   <div class="top"><span id="hi"></span>
     <button class="btn sm ghost hide" id="adm" data-a="admin">لوحة الإدارة</button>
-    <button class="btn sm" data-a="cart">السلة (<b id="cn">0</b>)</button>
+    <button class="btn sm" data-a="cart">علاكتج  (<b id="cn">0</b>)</button>
     <button class="btn sm ghost" data-a="logout">خروج</button></div>
 </div></header>
 <main class="wrap">
@@ -275,7 +275,7 @@ function showCart(){
  const rows=ids.map(i=>{const p=db.prods.find(p=>p.id==i),q=cart[i];sum+=p.pr*q;ln.push(`• ${p.n} × ${q} = ${fmt(p.pr*q)}`);
   return`<div class="row"><span>${esc(p.n)}<br><small>${fmt(p.pr)}</small></span><span><button class="btn sm ghost" data-a="q" data-id="${i}" data-d="1">+</button> ${q} <button class="btn sm ghost" data-a="q" data-id="${i}" data-d="-1">−</button></span></div>`}).join("");
  const msg=`هلا، أريد أطلب من ${db.set.name}:\n${ln.join("\n")}\nالمجموع: ${fmt(sum)}\nالاسم: ${me.name}\nالموبايل: ${me.phone}\nالعنوان: ${me.addr}`;
- modal(`${X}<h3>سلّتچ</h3>${rows||'<p>السلة فارغة، ضيفي شي حلو.</p>'}<div class="row"><b>المجموع</b><b>${fmt(sum)}</b></div>${ids.length?'<button class="btn" style="width:100%;margin-top:12px" data-a="buy">إتمام الشراء</button>':""}`)}
+ modal(`${X}<h3>علاكتج</h3>${rows||'<p>العلاكة فارغة، ضيفي شي حلو.</p>'}<div class="row"><b>المجموع</b><b>${fmt(sum)}</b></div>${ids.length?'<button class="btn" style="width:100%;margin-top:12px" data-a="buy">إتمام الشراء</button>':""}`)}
 
 function admin(){
  const T=(k,n)=>`<button class="btn sm ${tab==k?"":"ghost"}" data-a="atab" data-t="${k}">${n}</button>`;
@@ -320,7 +320,7 @@ function admin(){
  modal(`${X}<h3>لوحة الإدارة</h3><div style="display:flex;gap:6px;margin:10px 0">${T("p","المنتجات")}${T("u","الزبائن")}${T("d","التصميم والحركة")}${T("o","الطلبات")}${T("s","الإعدادات")}</div>${b}`);$("#modal").classList.toggle("peek",tab=="d")}
 
 const waNum=()=>{let n=nd(db.set.wa).replace(/\D/g,"");if(n.startsWith("0"))n="964"+n.slice(1);return n};
-const waOk=()=>{const n=waNum();return n.length>=12&&n!="9647700000000"};
+const waOk=()=>{const n=waNum();return n.length>=12&&n!="9647733911008"};
 const orderMsg=o=>"🌸 طلب جديد من "+db.set.name+"\nقسيمة رقم: "+o.no+"\n\n"+o.items.map(x=>"• "+x.n+" × "+x.q+" = "+fmt(x.q*x.pr)).join("\n")+"\n\nالمجموع: "+fmt(o.total)+"\n\nالاسم: "+o.name+"\nالموبايل: "+o.phone+"\nالعنوان: "+o.addr;
 const waUrl=o=>"https://wa.me/"+waNum()+"?text="+encodeURIComponent(orderMsg(o));
 function voucher(o){window.cur=o;const ok=waOk(),hr='<hr style="border:0;border-top:2px dashed var(--ln);margin:12px 0">';
