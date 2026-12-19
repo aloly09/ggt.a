@@ -430,24 +430,28 @@ async function doSave(){if(!isA())return;
 async function cloudOrder(o){try{await FB.setDoc(dref("orders",o.no+"_"+me.uid.slice(0,6)),Object.assign({},o,{uid:me.uid}))}catch(e){toast("الطلب ما انسجل بالسيرفر، ابعثيه بالواتساب")}}
 const CA={
  async login(){const e=$("#e1");try{await FB.signInWithEmailAndPassword(au,em($("#liP").value),ad($("#liW").value));e.textContent=""}
-  catch(x){const k=(x&&x.code)||"";e.textContent=k.includes("too-many")?"محاولات هواية، انتظري شوية وجرّبي مرة ثانية.":k.includes("network")?"ماكو انترنت، جرّبي مرة ثانية.":"الرقم أو الرمز مو صحيح."}},
+  catch(x){const k=(x&&x.code)||"";e.textContent=k.includes("too-many")?"محاولات هواية، انتظري شوية وجرّبي مرة ثانية.":k.includes("network")?"ماكو انترنت، جرّبي مرة ثانية.":"الرقم أو الرمز مو صحيح."+(/invalid-cred|wrong-pass|user-not|invalid-login/.test(k)?"":" ["+k+"]")}},
  async signup(){const n=$("#suN").value.trim(),p=nd($("#suP").value).replace(/\D/g,""),w=ad($("#suW").value),a=$("#suA").value.trim(),e=$("#e2");
   if(!n||p.length<10||w.length<6||!a){e.textContent="عبّي كل الخانات (الموبايل 10 أرقام على الأقل والرمز السري 6 خانات).";return}
-  busy=1;try{const c=await FB.createUserWithEmailAndPassword(au,em(p),w);await FB.setDoc(dref("users",c.user.uid),{name:n,phone:p,addr:a,role:"customer",at:Date.now()});busy=0;e.textContent="";await loadMe(c.user)}
-  catch(x){busy=0;const k=(x&&x.code)||"";e.textContent=k.includes("email-already")?"هذا الرقم مسجّل من قبل.":k.includes("weak")?"الرمز السري ضعيف، 6 خانات على الأقل.":"صار خطأ، جرّبي مرة ثانية."}},
+  busy=1;try{const c=await FB.createUserWithEmailAndPassword(au,em(p),w);try{await FB.setDoc(dref("users",c.user.uid),{name:n,phone:p,addr:a,role:"customer",at:Date.now()})}catch(x2){try{await FB.deleteUser(c.user)}catch(_){}throw x2}busy=0;e.textContent="";await loadMe(c.user)}
+  catch(x){busy=0;const k=(x&&x.code)||"";e.textContent=k.includes("email-already")?"هذا الرقم مسجّل من قبل.":k.includes("weak")?"الرمز السري ضعيف، 6 خانات على الأقل.":"صار خطأ، جرّبي مرة ثانية. ["+k+"]"}},
  async setup(){const n=nd($("#sU").value).toLowerCase().replace(/[^a-z0-9._-]/g,""),w=ad($("#sW").value),e=$("#e3");
-  if(n.length<3||w.length<6||w!=ad($("#sW2").value)){e.textContent="اسم المستخدم 3 حروف أو أرقام على الأقل، والرمز 6 خانات ويطابق التأكيد.";return}
-  busy=1;try{const c=await FB.createUserWithEmailAndPassword(au,em(n),w);await FB.setDoc(dref("users",c.user.uid),{name:"الإدارة",phone:n,addr:"-",role:"customer",at:Date.now()});busy=0;e.textContent="";
+  if(n.length<3||w.length<6||w!=ad($("#sW2").value)){e.textContent="اسم المستخدم 3 حروف أو أرقام إنجليزية على الأقل، والرمز 6 خانات ويطابق التأكيد.";return}
+  e.textContent="لحظة...";busy=1;
+  try{let c;try{c=await FB.createUserWithEmailAndPassword(au,em(n),w)}catch(x){if(((x&&x.code)||"").includes("email-already"))c=await FB.signInWithEmailAndPassword(au,em(n),w);else throw x}
+   const d=dref("users",c.user.uid),ex=await FB.getDoc(d);
+   if(!ex.exists()){try{await FB.setDoc(d,{name:"الإدارة",phone:n,addr:"-",role:"customer",at:Date.now()})}catch(x){try{await FB.deleteUser(c.user)}catch(_){}throw x}}
+   busy=0;e.textContent="";
    modal(`<h3>خطوة أخيرة</h3><p>انسخي هذا الرمز (UID):</p><input readonly value="${esc(c.user.uid)}" onclick="this.select()"><p style="color:var(--mu)">ادخلي Firestore Database ← Start collection باسم <b>admins</b> ← Document ID = الرمز اللي فوك ← حقل <b>ok</b> نوعه boolean وقيمته true. بعدها اطلعي وادخلي من جديد، وتصيرين إدارة.</p><button class="btn" style="width:100%" data-a="cloudgo">تمام، كمّلي</button>`)}
-  catch(x){busy=0;const k=(x&&x.code)||"";e.textContent=k.includes("email-already")?"اسم المستخدم هذا موجود.":"صار خطأ، جرّبي مرة ثانية."}},
+  catch(x){busy=0;const k=(x&&x.code)||String(x);e.textContent=(/wrong-pass|invalid-cred/.test(k)?"اسم المستخدم هذا موجود برمز سري ثاني.":"صار خطأ، جرّبي مرة ثانية.")+" ["+k+"]"}},
  cloudgo(){close();loadMe(au.currentUser)},
  async logout(){cart={};try{await FB.signOut(au)}catch(e){}}
 };
 async function cloudInit(){
  $("#boot").classList.remove("hide");
  try{if(window.__FB){FB=window.__FB}else{const B="https://www.gstatic.com/firebasejs/10.12.2/",m=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);FB=Object.assign({},m[0],m[1],m[2])}
-  const app=FB.initializeApp(FIREBASE_CONFIG);au=FB.getAuth(app);fs=FB.getFirestore(app)}
- catch(e){$("#boot").innerHTML='<p style="text-align:center">ما كدرنا نتصل بالسيرفر.<br>حدّثي الصفحة وجرّبي مرة ثانية.</p>';return}
+  const app=FB.initializeApp(FIREBASE_CONFIG);fs=FB.getFirestore(app);try{au=FB.initializeAuth(app,{persistence:[FB.indexedDBLocalPersistence,FB.browserLocalPersistence]})}catch(x){au=FB.getAuth(app)}}
+ catch(e){$("#boot").innerHTML='<p style="text-align:center;padding:20px">ما كدرنا نتصل بالسيرفر.<br>حدّثي الصفحة وجرّبي مرة ثانية.<br><small style="color:var(--mu);direction:ltr;display:block">'+esc((e&&(e.code||e.message))||e)+'</small></p>';return}
  Object.assign(A,CA);save=()=>{chain=chain.then(doSave)};
  FB.onSnapshot(dref("settings","main"),sn=>{if(isA()&&!first.s)return;first.s=0;
   if(sn.exists()){const d=sn.data();db.set=Object.assign({},db.set,d);db.set.ui=Object.assign({},UID,db.set.ui);db.set.cn=db.set.cn||{};db.set.ci=db.set.ci||{};lastS=JSON.stringify(d)}mergeMedia();paint()});
@@ -457,7 +461,7 @@ async function cloudInit(){
 
 function authInit(){const su=!db.users.some(u=>u.role=="admin")&&location.hash=="#setup";
  $("#fSetup").classList.toggle("hide",!su);$(".tabs").classList.toggle("hide",su);if(su){$("#fIn").classList.add("hide");$("#fUp").classList.add("hide")}}
-let tp=0,tt=0;document.querySelector(".box h1").addEventListener("click",()=>{const n=Date.now();tp=n-tt<2500?tp+1:1;tt=n;if(tp>=5&&!db.users.some(u=>u.role=="admin")){location.hash="#setup"}});
+let tp=0,tt=0;document.querySelector(".box h1").addEventListener("click",()=>{const n=Date.now();tp=n-tt<4000?tp+1:1;tt=n;if(tp>=5&&!db.users.some(u=>u.role=="admin")){location.hash="#setup"}});
 window.addEventListener("hashchange",()=>{if(!me)view()});
 $("#decor").innerHTML=CATS.map((c,i)=>{const P=[["7%","9%"],["78%","7%"],["9%","68%"],["82%","63%"],["44%","2%"],["47%","86%"]][i];return`<span class="fl" style="--x:${P[0]};--y:${P[1]};--d:-${i*1.3}s;--t:${5+i}s"><svg viewBox="0 0 64 64">${c.s}</svg></span>`}).join("");
 theme();if(CLOUD)cloudInit();else view();
