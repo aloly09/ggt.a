@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.gstatic.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://*.firebaseapp.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>كوزمتك امير</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Reem+Kufi:wght@500;700&family=Lalezar&display=swap" rel="stylesheet">
 <style>
@@ -146,14 +146,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
 @keyframes sheet{from{transform:translateY(100%)}}
 #modal.peek{background:rgba(10,4,24,.05);-webkit-backdrop-filter:none;backdrop-filter:none}
 .err{color:#ffb3c8}
+#boot{position:fixed;inset:0;display:grid;place-items:center;z-index:60;background:var(--bg)}
 </style>
 </head>
 <body>
 
 <div class="aurora"><i></i><i></i><i></i></div>
+<div id="boot" class="hide"><div class="shopname" style="font-size:3.2rem;text-align:center"><b>كوزمتك</b> <b>امير</b></div></div>
 <div id="auth"><div class="decor" id="decor"></div><div class="box glass">
   <h1 class="shopname">كوزمتك امير</h1>
-  <p class="sub">جمالچ يبدي من يمنة </p>
+  <p class="sub">جمالچ يبدي من هنا</p>
   <div class="tabs"><button class="btn" data-a="tab" data-t="in">دخول</button><button class="btn ghost" data-a="tab" data-t="up">سوّي حساب</button></div>
   <div id="fIn">
     <label>رقم موبايلچ أو اسم المستخدم</label><input id="liP" maxlength="40" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next">
@@ -161,7 +163,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
     <div class="err" id="e1"></div><button class="btn" style="width:100%" data-a="login">دخول</button>
   </div>
   <div id="fUp" class="hide">
-    <label>اسمكچ</label><input id="suN" maxlength="40" autocomplete="name">
+    <label>اسمچ</label><input id="suN" maxlength="40" autocomplete="name">
     <label>رقم موبايلچ</label><input id="suP" maxlength="15" type="tel" inputmode="tel" autocomplete="tel" placeholder="07xxxxxxxxx">
     <label>الرمز السري (6 خانات أو أكثر)</label><input id="suW" maxlength="64" type="password" autocomplete="new-password" autocapitalize="none">
     <label>عنوانچ</label><input id="suA" maxlength="150" placeholder="المحافظة، المنطقة، أقرب نقطة دالّة">
@@ -176,10 +178,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
 
 <div id="app" class="hide">
 <header><div class="wrap">
-  <div class="logo shopname">كوزمتك امير الزبيدي </div>
+  <div class="logo shopname">كوزمتك امير</div>
   <div class="top"><span id="hi"></span>
     <button class="btn sm ghost hide" id="adm" data-a="admin">لوحة الإدارة</button>
-    <button class="btn sm" data-a="cart">علاكتج  (<b id="cn">0</b>)</button>
+    <button class="btn sm" data-a="cart">السلة (<b id="cn">0</b>)</button>
     <button class="btn sm ghost" data-a="logout">خروج</button></div>
 </div></header>
 <main class="wrap">
@@ -197,6 +199,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
 
 <script>
 const KEY="kamir_db_v2",SK="kamir_session2";
+// ===== إعدادات Firebase: الصقي هنا الإعدادات اللي يعطيچ ياها Firebase بدل null =====
+// مثال: const FIREBASE_CONFIG={apiKey:"...",authDomain:"...",projectId:"...",appId:"..."};
+const FIREBASE_CONFIG={apiKey:"AIzaSyBvxMs48eqbOUZ_G2axnJNEGJk17GZLgBI",authDomain:"dadi12.firebaseapp.com",projectId:"dadi12",storageBucket:"dadi12.firebasestorage.app",messagingSenderId:"579707362310",appId:"1:579707362310:web:7cceafe343dcbee39cf787"};
+const CLOUD=!!(FIREBASE_CONFIG&&FIREBASE_CONFIG.apiKey);
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ad=t=>String(t).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
@@ -232,9 +238,9 @@ function seed(){return{
  {id:5,n:"بلاشر وردي",c:"face",pr:9000,col:"#ffa8c5",img:""},{id:6,n:"كريم أساس",c:"face",pr:15000,col:"#e3b99a",img:""},
  {id:7,n:"طلاء أظافر لامع",c:"nails",pr:4000,col:"#ff5fa2",img:""},{id:8,n:"عطر زهري 50 مل",c:"perf",pr:30000,col:"#d9a6ff",img:""},
  {id:9,n:"سيروم فيتامين سي",c:"skin",pr:22000,col:"#6ee7d8",img:""},{id:10,n:"مرطب يومي",c:"skin",pr:12000,col:"#a9f0e6",img:""}]};}
-let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
-db.orders=db.orders||[];db.set.imgs=db.set.imgs||[];db.set.ui=Object.assign({},UID,db.set.ui||{});db.set.cn=db.set.cn||{};db.set.ci=db.set.ci||{};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert("المساحة امتلأت، قلّلي عدد الصور.")}};
+let db;try{db=CLOUD?seed():(JSON.parse(localStorage.getItem(KEY))||seed())}catch(e){db=seed()}
+db.orders=db.orders||[];db.set.imgs=db.set.imgs||[];db.set.ui=Object.assign({},UID,db.set.ui||{});db.set.cn=db.set.cn||{};db.set.ci=db.set.ci||{};if(CLOUD){db.prods=[];db.orders=[];db.users=[]}
+let save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert("المساحة امتلأت، قلّلي عدد الصور.")}};
 let me=null,cat="all",cart={},tab="p",ti,ti2;
 try{const q=JSON.parse(localStorage.getItem(SK)||"null");if(q&&q.exp>Date.now())me=db.users.find(u=>u.id==q.id)||null}catch(e){}
 
@@ -275,7 +281,7 @@ function showCart(){
  const rows=ids.map(i=>{const p=db.prods.find(p=>p.id==i),q=cart[i];sum+=p.pr*q;ln.push(`• ${p.n} × ${q} = ${fmt(p.pr*q)}`);
   return`<div class="row"><span>${esc(p.n)}<br><small>${fmt(p.pr)}</small></span><span><button class="btn sm ghost" data-a="q" data-id="${i}" data-d="1">+</button> ${q} <button class="btn sm ghost" data-a="q" data-id="${i}" data-d="-1">−</button></span></div>`}).join("");
  const msg=`هلا، أريد أطلب من ${db.set.name}:\n${ln.join("\n")}\nالمجموع: ${fmt(sum)}\nالاسم: ${me.name}\nالموبايل: ${me.phone}\nالعنوان: ${me.addr}`;
- modal(`${X}<h3>علاكتج</h3>${rows||'<p>العلاكة فارغة، ضيفي شي حلو.</p>'}<div class="row"><b>المجموع</b><b>${fmt(sum)}</b></div>${ids.length?'<button class="btn" style="width:100%;margin-top:12px" data-a="buy">إتمام الشراء</button>':""}`)}
+ modal(`${X}<h3>سلّتچ</h3>${rows||'<p>السلة فارغة، ضيفي شي حلو.</p>'}<div class="row"><b>المجموع</b><b>${fmt(sum)}</b></div>${ids.length?'<button class="btn" style="width:100%;margin-top:12px" data-a="buy">إتمام الشراء</button>':""}`)}
 
 function admin(){
  const T=(k,n)=>`<button class="btn sm ${tab==k?"":"ghost"}" data-a="atab" data-t="${k}">${n}</button>`;
@@ -283,7 +289,7 @@ function admin(){
  if(tab=="p"){b=`<h3>ضيف منتج</h3><div class="sw2"><div><label>الاسم</label><input id="nn"></div><div><label>السعر (دينار)</label><input id="np" type="number"></div>
  <div><label>القسم</label><select id="nc">${CATS.map(c=>`<option value="${c.k}">${esc(cl(c.k))}</option>`).join("")}</select></div><div><label>صورة من الجهاز (اختياري)</label><input id="ni" type="file" accept="image/*"></div></div>
  <button class="btn sm" data-a="addp">إضافة</button><h3 style="margin-top:16px">المنتجات</h3><div style="overflow:auto"><table>${db.prods.map(p=>`<tr><td><input data-f="n" data-id="${p.id}" value="${esc(p.n)}"></td><td><input type="number" data-f="pr" data-id="${p.id}" value="${p.pr}"></td><td><select data-f="c" data-id="${p.id}">${CATS.map(c=>`<option value="${c.k}" ${c.k==p.c?"selected":""}>${esc(cl(c.k))}</option>`).join("")}</select></td><td>${p.img?`<img src="${esc(p.img)}" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:8px;vertical-align:middle"> <button class="btn sm ghost" data-a="clrp" data-id="${p.id}">إزالة</button>`:""}<input type="file" accept="image/*" data-pf="${p.id}" style="min-width:150px"></td><td><button class="btn sm ghost" data-a="delp" data-id="${p.id}">حذف</button></td></tr>`).join("")}</table></div>`}
- if(tab=="u"){const U=db.users.filter(u=>u.role!="admin");b=`<h3>الزبائن (${U.length})</h3><div style="overflow:auto"><table><tr><th>الاسم</th><th>الموبايل</th><th>العنوان</th><th>التسجيل</th></tr>${U.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.phone)}</td><td>${esc(u.addr)}</td><td>${new Date(u.at).toLocaleDateString("ar-IQ")}</td></tr>`).join("")||'<tr><td colspan="4">ماكو زبائن بعد.</td></tr>'}</table></div>`}
+ if(tab=="u"){const U=db.users.filter(u=>u.role!="admin"&&u.id!=me.id);b=`<h3>الزبائن (${U.length})</h3><div style="overflow:auto"><table><tr><th>الاسم</th><th>الموبايل</th><th>العنوان</th><th>التسجيل</th></tr>${U.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.phone)}</td><td>${esc(u.addr)}</td><td>${new Date(u.at).toLocaleDateString("ar-IQ")}</td></tr>`).join("")||'<tr><td colspan="4">ماكو زبائن بعد.</td></tr>'}</table></div>`}
  if(tab=="d"){const u=db.set.ui,o=(a,v)=>a.map(x=>`<option value="${x[0]}" ${x[0]==v?"selected":""}>${x[1]}</option>`).join("");
  b=`<p style="margin:0 0 8px;color:var(--mu)">التغييرات تبين مباشرة بالموقع من فوك.</p>
  <h3>الألوان</h3><div class="sw2" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
@@ -320,7 +326,7 @@ function admin(){
  modal(`${X}<h3>لوحة الإدارة</h3><div style="display:flex;gap:6px;margin:10px 0">${T("p","المنتجات")}${T("u","الزبائن")}${T("d","التصميم والحركة")}${T("o","الطلبات")}${T("s","الإعدادات")}</div>${b}`);$("#modal").classList.toggle("peek",tab=="d")}
 
 const waNum=()=>{let n=nd(db.set.wa).replace(/\D/g,"");if(n.startsWith("0"))n="964"+n.slice(1);return n};
-const waOk=()=>{const n=waNum();return n.length>=12&&n!="9647733911008"};
+const waOk=()=>{const n=waNum();return n.length>=12&&n!="9647700000000"};
 const orderMsg=o=>"🌸 طلب جديد من "+db.set.name+"\nقسيمة رقم: "+o.no+"\n\n"+o.items.map(x=>"• "+x.n+" × "+x.q+" = "+fmt(x.q*x.pr)).join("\n")+"\n\nالمجموع: "+fmt(o.total)+"\n\nالاسم: "+o.name+"\nالموبايل: "+o.phone+"\nالعنوان: "+o.addr;
 const waUrl=o=>"https://wa.me/"+waNum()+"?text="+encodeURIComponent(orderMsg(o));
 function voucher(o){window.cur=o;const ok=waOk(),hr='<hr style="border:0;border-top:2px dashed var(--ln);margin:12px 0">';
@@ -373,14 +379,14 @@ const A={
  buy(){const ids=Object.keys(cart).filter(i=>cart[i]>0&&db.prods.find(p=>p.id==i));if(!ids.length)return;
   const items=ids.map(i=>{const p=db.prods.find(p=>p.id==i);return{n:p.n,q:cart[i],pr:p.pr}});
   const o={no:String(Math.floor(100000+Math.random()*900000)),at:Date.now(),name:me.name,phone:me.phone,addr:me.addr,items,total:items.reduce((a,x)=>a+x.q*x.pr,0)};
-  db.orders.push(o);save();cart={};cartN();voucher(o);if(waOk())window.open(waUrl(o),"_blank","noopener");saveVoucher(o,true).catch(()=>{})},
+  if(CLOUD)cloudOrder(o);else{db.orders.push(o);save()}cart={};cartN();voucher(o);if(waOk())window.open(waUrl(o),"_blank","noopener");saveVoucher(o,true).catch(()=>{})},
  saverc(){saveVoucher(window.cur)},
  async addp(){const n=$("#nn").value.trim(),p=+$("#np").value;if(!n||!p)return;const f=$("#ni").files[0],img=f?await readImg(f):"";
   db.prods.push({id:Date.now(),n,c:$("#nc").value,pr:p,col:db.set.p,img});save();admin();view()},
  delp(t){if(!confirm("حذف المنتج؟"))return;db.prods=db.prods.filter(p=>p.id!=t.dataset.id);save();admin();view()},
  async sets(){const s=db.set;s.name=$("#sn").value.trim()||s.name;s.wa=$("#sw").value.trim();
   s.ph=$("#sp").value.split("\n").map(x=>x.trim()).filter(Boolean);
-  const w=ad($("#sa").value);if(w.length>=6){me.salt=rs();me.hash=await hp(w,me.salt)}save();theme();view();admin()}
+  const w=ad($("#sa").value);if(w.length>=6){if(CLOUD){try{await FB.updatePassword(au.currentUser,w);toast("تغيّر الرمز")}catch(x){toast("اطلعي وادخلي من جديد وجرّبي مرة ثانية")}}else{me.salt=rs();me.hash=await hp(w,me.salt)}}save();theme();view();admin()}
 };
 const ADM=["admin","atab","addp","delp","clrp","clrm","clrbg","clrc","rstd","sets"],isA=()=>!!(me&&me.role=="admin");
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(t&&A[t.dataset.a]){if(ADM.includes(t.dataset.a)&&!isA())return;A[t.dataset.a](t)}else if(e.target.id=="modal")close()});
@@ -394,12 +400,67 @@ document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(!isA())ret
  if(d.u){const k=d.u,v=d.n?+t.value:t.value;if(k=="p"||k=="s")db.set[k]=v;else db.set.ui[k]=v;theme();if(["ha","sp","ca"].includes(k))view();later()}
  else if(d.cn){const v=t.value.trim();if(v)db.set.cn[d.cn]=v;else delete db.set.cn[d.cn];view();later()}});
 document.addEventListener("keydown",e=>{if(e.key=="Escape")close();if(e.key=="Enter"&&e.target.tagName=="INPUT"){if(e.target.closest("#fIn"))A.login();else if(e.target.closest("#fUp"))A.signup()}});
+/* ===== الربط مع Firebase ===== */
+let FB=null,au=null,fs=null,unsubs=[],lastP={},lastM={},lastS="",media={},busy=0,booted=0,chain=Promise.resolve();
+const first={s:1,p:1,m:1};
+const em=id=>nd(id).toLowerCase().replace(/[^a-z0-9._-]/g,"")+"@kamir-shop.app";
+const dref=(...a)=>FB.doc(fs,...a);
+function mergeMedia(){db.set.imgs=[0,1,2].map(i=>media["hero"+i]||"");db.set.ui.bgImg=media.bg||"";db.set.ci={};CATS.forEach(c=>{if(media["ci_"+c.k])db.set.ci[c.k]=media["ci_"+c.k]})}
+const paint=()=>{theme();if(booted)view()};
+function ready(){booted=1;$("#boot").classList.add("hide");theme();view()}
+async function loadMe(u){
+ unsubs.forEach(f=>f());unsubs=[];if(!u){me=null;return ready()}
+ try{const[ud,ad2]=await Promise.all([FB.getDoc(dref("users",u.uid)),FB.getDoc(dref("admins",u.uid))]),d=ud.exists()?ud.data():{};
+  me={id:u.uid,uid:u.uid,role:ad2.exists()?"admin":"customer",name:d.name||"",phone:d.phone||"",addr:d.addr||""};
+  if(me.role=="admin"){unsubs.push(
+   FB.onSnapshot(FB.collection(fs,"users"),q=>{db.users=q.docs.map(x=>Object.assign({},x.data(),{id:x.id}))}),
+   FB.onSnapshot(FB.collection(fs,"orders"),q=>{db.orders=q.docs.map(x=>x.data()).sort((a,b)=>a.at-b.at)}))}
+ }catch(e){me=null;toast("صار خطأ بالاتصال بقاعدة البيانات");try{await FB.signOut(au)}catch(x){}}
+ ready()}
+async function doSave(){if(!isA())return;
+ try{const st=JSON.parse(JSON.stringify(db.set)),m={};
+  (st.imgs||[]).forEach((v,i)=>{if(v)m["hero"+i]=v});st.imgs=[];if(st.ui.bgImg)m.bg=st.ui.bgImg;st.ui.bgImg="";
+  Object.keys(st.ci||{}).forEach(k=>{if(st.ci[k])m["ci_"+k]=st.ci[k]});st.ci={};
+  const js=JSON.stringify(st);if(js!=lastS){await FB.setDoc(dref("settings","main"),st);lastS=js}
+  for(const k in m)if(m[k]!==lastM[k]){await FB.setDoc(dref("media",k),{d:m[k]});lastM[k]=m[k]}
+  for(const k in lastM)if(!(k in m)){await FB.deleteDoc(dref("media",k));delete lastM[k]}
+  const ids={};for(const p of db.prods){ids[p.id]=1;const j=JSON.stringify(p);if(lastP[p.id]!==j){await FB.setDoc(dref("products",String(p.id)),p);lastP[p.id]=j}}
+  for(const id in lastP)if(!ids[id]){await FB.deleteDoc(dref("products",id));delete lastP[id]}
+ }catch(e){toast("ما انحفظ، تأكدي من الانترنت")}}
+async function cloudOrder(o){try{await FB.setDoc(dref("orders",o.no+"_"+me.uid.slice(0,6)),Object.assign({},o,{uid:me.uid}))}catch(e){toast("الطلب ما انسجل بالسيرفر، ابعثيه بالواتساب")}}
+const CA={
+ async login(){const e=$("#e1");try{await FB.signInWithEmailAndPassword(au,em($("#liP").value),ad($("#liW").value));e.textContent=""}
+  catch(x){const k=(x&&x.code)||"";e.textContent=k.includes("too-many")?"محاولات هواية، انتظري شوية وجرّبي مرة ثانية.":k.includes("network")?"ماكو انترنت، جرّبي مرة ثانية.":"الرقم أو الرمز مو صحيح."}},
+ async signup(){const n=$("#suN").value.trim(),p=nd($("#suP").value).replace(/\D/g,""),w=ad($("#suW").value),a=$("#suA").value.trim(),e=$("#e2");
+  if(!n||p.length<10||w.length<6||!a){e.textContent="عبّي كل الخانات (الموبايل 10 أرقام على الأقل والرمز السري 6 خانات).";return}
+  busy=1;try{const c=await FB.createUserWithEmailAndPassword(au,em(p),w);await FB.setDoc(dref("users",c.user.uid),{name:n,phone:p,addr:a,role:"customer",at:Date.now()});busy=0;e.textContent="";await loadMe(c.user)}
+  catch(x){busy=0;const k=(x&&x.code)||"";e.textContent=k.includes("email-already")?"هذا الرقم مسجّل من قبل.":k.includes("weak")?"الرمز السري ضعيف، 6 خانات على الأقل.":"صار خطأ، جرّبي مرة ثانية."}},
+ async setup(){const n=nd($("#sU").value).toLowerCase().replace(/[^a-z0-9._-]/g,""),w=ad($("#sW").value),e=$("#e3");
+  if(n.length<3||w.length<6||w!=ad($("#sW2").value)){e.textContent="اسم المستخدم 3 حروف أو أرقام على الأقل، والرمز 6 خانات ويطابق التأكيد.";return}
+  busy=1;try{const c=await FB.createUserWithEmailAndPassword(au,em(n),w);await FB.setDoc(dref("users",c.user.uid),{name:"الإدارة",phone:n,addr:"-",role:"customer",at:Date.now()});busy=0;e.textContent="";
+   modal(`<h3>خطوة أخيرة</h3><p>انسخي هذا الرمز (UID):</p><input readonly value="${esc(c.user.uid)}" onclick="this.select()"><p style="color:var(--mu)">ادخلي Firestore Database ← Start collection باسم <b>admins</b> ← Document ID = الرمز اللي فوك ← حقل <b>ok</b> نوعه boolean وقيمته true. بعدها اطلعي وادخلي من جديد، وتصيرين إدارة.</p><button class="btn" style="width:100%" data-a="cloudgo">تمام، كمّلي</button>`)}
+  catch(x){busy=0;const k=(x&&x.code)||"";e.textContent=k.includes("email-already")?"اسم المستخدم هذا موجود.":"صار خطأ، جرّبي مرة ثانية."}},
+ cloudgo(){close();loadMe(au.currentUser)},
+ async logout(){cart={};try{await FB.signOut(au)}catch(e){}}
+};
+async function cloudInit(){
+ $("#boot").classList.remove("hide");
+ try{if(window.__FB){FB=window.__FB}else{const B="https://www.gstatic.com/firebasejs/10.12.2/",m=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);FB=Object.assign({},m[0],m[1],m[2])}
+  const app=FB.initializeApp(FIREBASE_CONFIG);au=FB.getAuth(app);fs=FB.getFirestore(app)}
+ catch(e){$("#boot").innerHTML='<p style="text-align:center">ما كدرنا نتصل بالسيرفر.<br>حدّثي الصفحة وجرّبي مرة ثانية.</p>';return}
+ Object.assign(A,CA);save=()=>{chain=chain.then(doSave)};
+ FB.onSnapshot(dref("settings","main"),sn=>{if(isA()&&!first.s)return;first.s=0;
+  if(sn.exists()){const d=sn.data();db.set=Object.assign({},db.set,d);db.set.ui=Object.assign({},UID,db.set.ui);db.set.cn=db.set.cn||{};db.set.ci=db.set.ci||{};lastS=JSON.stringify(d)}mergeMedia();paint()});
+ FB.onSnapshot(FB.collection(fs,"products"),q=>{if(isA()&&!first.p)return;first.p=0;db.prods=q.docs.map(x=>x.data()).sort((a,b)=>a.id-b.id);lastP={};db.prods.forEach(p=>lastP[p.id]=JSON.stringify(p));paint()});
+ FB.onSnapshot(FB.collection(fs,"media"),q=>{if(isA()&&!first.m)return;first.m=0;media={};q.docs.forEach(x=>media[x.id]=x.data().d);lastM=Object.assign({},media);mergeMedia();paint()});
+ FB.onAuthStateChanged(au,u=>{if(!busy)loadMe(u)})}
+
 function authInit(){const su=!db.users.some(u=>u.role=="admin")&&location.hash=="#setup";
  $("#fSetup").classList.toggle("hide",!su);$(".tabs").classList.toggle("hide",su);if(su){$("#fIn").classList.add("hide");$("#fUp").classList.add("hide")}}
 let tp=0,tt=0;document.querySelector(".box h1").addEventListener("click",()=>{const n=Date.now();tp=n-tt<2500?tp+1:1;tt=n;if(tp>=5&&!db.users.some(u=>u.role=="admin")){location.hash="#setup"}});
 window.addEventListener("hashchange",()=>{if(!me)view()});
 $("#decor").innerHTML=CATS.map((c,i)=>{const P=[["7%","9%"],["78%","7%"],["9%","68%"],["82%","63%"],["44%","2%"],["47%","86%"]][i];return`<span class="fl" style="--x:${P[0]};--y:${P[1]};--d:-${i*1.3}s;--t:${5+i}s"><svg viewBox="0 0 64 64">${c.s}</svg></span>`}).join("");
-theme();view();
+theme();if(CLOUD)cloudInit();else view();
 </script>
 </body>
 </html>
