@@ -147,6 +147,28 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
 #modal.peek{background:rgba(10,4,24,.05);-webkit-backdrop-filter:none;backdrop-filter:none}
 .err{color:#ffb3c8}
 #boot{position:fixed;inset:0;display:grid;place-items:center;z-index:60;background:var(--bg)}
+
+.pres{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.pre{border:0;border-radius:99px;padding:8px 14px;color:#fff;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+#lab{position:fixed;inset:0;z-index:30;overflow:auto;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.09),transparent 60%),var(--bg);padding:0 14px 96px}
+#lab.in{animation:sheet .6s var(--ease) both}
+.labtop{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;background:var(--bg);max-width:760px;margin:0 auto}
+.labstage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:center;max-width:760px;margin:0 auto}
+.facebox{border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4);border:2px solid var(--ln)}
+.facebox svg{display:block;width:100%;height:auto}
+.facebox.pop{animation:pop2 .5s var(--ease)}@keyframes pop2{40%{transform:scale(.94) rotate(-2deg)}}
+.handbox{background:var(--gl);border-radius:20px;padding:8px}.handbox svg{width:100%;display:block}
+.hint{color:var(--mu);font-size:.85rem;margin:8px 0 0}
+.labpanel{max-width:760px;margin:14px auto;padding:14px 16px}
+.sws,.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.25);transition:transform .25s var(--ease)}.sw.on{border-color:#fff;transform:scale(1.18)}
+.chip{background:rgba(255,255,255,.1);border:1px solid var(--ln);border-radius:99px;color:var(--tx);padding:4px 14px}.chip.on{background:linear-gradient(135deg,var(--p),var(--s));border-color:transparent}
+#lab h3.sec{max-width:760px;margin:18px auto 8px}.tabs2{max-width:760px;margin:0 auto}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-width:760px;margin:10px auto}
+.prod{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--gl);border:1px solid var(--ln);border-radius:18px;padding:12px 8px;color:var(--tx);transition:transform .3s var(--ease)}
+.prod i{width:34px;height:34px;border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,.35)}.prod.on{border-color:var(--p);box-shadow:0 0 0 2px var(--p);transform:scale(1.04)}.prod small{color:var(--m)}
+.labbar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:8px;border-radius:99px;z-index:4;width:max-content;max-width:calc(100% - 20px)}
+.tw{animation:tw 1.6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.15}to{opacity:1}}
+@media(max-width:560px){.labstage{grid-template-columns:1fr}.hint{display:none}}
 </style>
 </head>
 <body>
@@ -181,12 +203,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
   <div class="logo shopname">كوزمتك امير</div>
   <div class="top"><span id="hi"></span>
     <button class="btn sm ghost hide" id="adm" data-a="admin">لوحة الإدارة</button>
+    <button class="btn sm ghost hide" id="myid" data-a="myid">تفعيل الإدارة</button>
+    <button class="btn sm" data-a="lab">✨ تيست المكياج</button>
     <button class="btn sm" data-a="cart">السلة (<b id="cn">0</b>)</button>
     <button class="btn sm ghost" data-a="logout">خروج</button></div>
 </div></header>
 <main class="wrap">
   <section class="hero">
-    <div><h2 id="ph"></h2><p>مكياج وعناية وعطور أصلية، تختارينها وتوصلچ لباب البيت.</p></div>
+    <div><h2 id="ph"></h2><p>مكياج وعناية وعطور أصلية، تختارينها وتوصلچ لباب البيت.</p><button class="btn" data-a="lab" style="margin-top:14px">✨ جرّبي المكياج على وجه افتراضي</button></div>
     <div class="faces" id="faces"></div>
   </section>
   <h3 class="sec">اختاري القسم</h3>
@@ -195,7 +219,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-s
   <div class="grid" id="grid"></div>
 </main>
 </div>
-<div id="toast"></div><div id="modal" class="hide"><div class="glass" id="mbody"></div></div>
+<div id="lab" class="hide"></div><div id="toast"></div><div id="modal" class="hide"><div class="glass" id="mbody"></div></div>
 
 <script>
 const KEY="kamir_db_v2",SK="kamir_session2";
@@ -260,8 +284,8 @@ function portrait(i){
 
 function view(){
  const on=!!me;$("#auth").classList.toggle("hide",on);$("#app").classList.toggle("hide",!on);
- if(!on){authInit();return}
- $("#hi").textContent="هلا "+me.name;$("#adm").classList.toggle("hide",me.role!="admin");
+ if(!on){$("#lab").classList.add("hide");authInit();return}
+ $("#hi").textContent="هلا "+me.name;$("#adm").classList.toggle("hide",me.role!="admin");$("#myid").classList.toggle("hide",!(CLOUD&&me.role!="admin"&&/[a-z]/i.test(me.phone||"")));
  $("#faces").innerHTML=[0,1,2].map(i=>{const u=db.set.imgs[i];return`<div class="face" data-p="${i}">${u?`<img src="${esc(u)}" alt="">`:portrait(i)}</div>`}).join("");clearInterval(ti2);$("#faces").dataset.ha=db.set.ui.ha;if(db.set.ui.ha=="carousel"||db.set.ui.ha=="fade")ti2=setInterval(()=>{document.querySelectorAll(".face").forEach(f=>f.dataset.p=(+f.dataset.p+1)%3)},db.set.ui.sp*1000);
  let k=0;const ph=db.set.ph.length?db.set.ph:[""];const h=$("#ph");h.textContent=ph[0];clearInterval(ti);
  ti=setInterval(()=>{h.style.opacity=0;setTimeout(()=>{k=(k+1)%ph.length;h.textContent=ph[k];h.style.opacity=1},600)},4500);
@@ -287,11 +311,12 @@ function admin(){
  const T=(k,n)=>`<button class="btn sm ${tab==k?"":"ghost"}" data-a="atab" data-t="${k}">${n}</button>`;
  let b="";
  if(tab=="p"){b=`<h3>ضيف منتج</h3><div class="sw2"><div><label>الاسم</label><input id="nn"></div><div><label>السعر (دينار)</label><input id="np" type="number"></div>
- <div><label>القسم</label><select id="nc">${CATS.map(c=>`<option value="${c.k}">${esc(cl(c.k))}</option>`).join("")}</select></div><div><label>صورة من الجهاز (اختياري)</label><input id="ni" type="file" accept="image/*"></div></div>
- <button class="btn sm" data-a="addp">إضافة</button><h3 style="margin-top:16px">المنتجات</h3><div style="overflow:auto"><table>${db.prods.map(p=>`<tr><td><input data-f="n" data-id="${p.id}" value="${esc(p.n)}"></td><td><input type="number" data-f="pr" data-id="${p.id}" value="${p.pr}"></td><td><select data-f="c" data-id="${p.id}">${CATS.map(c=>`<option value="${c.k}" ${c.k==p.c?"selected":""}>${esc(cl(c.k))}</option>`).join("")}</select></td><td>${p.img?`<img src="${esc(p.img)}" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:8px;vertical-align:middle"> <button class="btn sm ghost" data-a="clrp" data-id="${p.id}">إزالة</button>`:""}<input type="file" accept="image/*" data-pf="${p.id}" style="min-width:150px"></td><td><button class="btn sm ghost" data-a="delp" data-id="${p.id}">حذف</button></td></tr>`).join("")}</table></div>`}
+ <div><label>القسم</label><select id="nc">${CATS.map(c=>`<option value="${c.k}">${esc(cl(c.k))}</option>`).join("")}</select></div><div><label>لون المنتج (للتجربة بالوجه)</label><input id="nco" type="color" value="#ff3d8b"></div><div><label>صورة من الجهاز (اختياري)</label><input id="ni" type="file" accept="image/*"></div></div>
+ <button class="btn sm" data-a="addp">إضافة</button><h3 style="margin-top:16px">المنتجات</h3><div style="overflow:auto"><table>${db.prods.map(p=>`<tr><td><input data-f="n" data-id="${p.id}" value="${esc(p.n)}"></td><td><input type="number" data-f="pr" data-id="${p.id}" value="${p.pr}"></td><td><input type="color" data-f="col" data-id="${p.id}" value="${esc(/^#[0-9a-f]{6}$/i.test(p.col||"")?p.col:"#ff3d8b")}" style="min-width:44px;padding:0;height:34px"></td><td><select data-f="c" data-id="${p.id}">${CATS.map(c=>`<option value="${c.k}" ${c.k==p.c?"selected":""}>${esc(cl(c.k))}</option>`).join("")}</select></td><td>${p.img?`<img src="${esc(p.img)}" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:8px;vertical-align:middle"> <button class="btn sm ghost" data-a="clrp" data-id="${p.id}">إزالة</button>`:""}<input type="file" accept="image/*" data-pf="${p.id}" style="min-width:150px"></td><td><button class="btn sm ghost" data-a="delp" data-id="${p.id}">حذف</button></td></tr>`).join("")}</table></div>`}
  if(tab=="u"){const U=db.users.filter(u=>u.role!="admin"&&u.id!=me.id);b=`<h3>الزبائن (${U.length})</h3><div style="overflow:auto"><table><tr><th>الاسم</th><th>الموبايل</th><th>العنوان</th><th>التسجيل</th></tr>${U.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.phone)}</td><td>${esc(u.addr)}</td><td>${new Date(u.at).toLocaleDateString("ar-IQ")}</td></tr>`).join("")||'<tr><td colspan="4">ماكو زبائن بعد.</td></tr>'}</table></div>`}
  if(tab=="d"){const u=db.set.ui,o=(a,v)=>a.map(x=>`<option value="${x[0]}" ${x[0]==v?"selected":""}>${x[1]}</option>`).join("");
  b=`<p style="margin:0 0 8px;color:var(--mu)">التغييرات تبين مباشرة بالموقع من فوك.</p>
+ <h3>ثيمات جاهزة</h3><div class="pres">${PRESETS.map((t,i)=>`<button class="pre" data-a="theme" data-i="${i}" style="background:linear-gradient(135deg,${t.p},${t.s})">${t.n}</button>`).join("")}</div>
  <h3>الألوان</h3><div class="sw2" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
  <div><label>اللون الأول</label><input type="color" data-u="p" value="${db.set.p}"></div>
  <div><label>اللون الثاني</label><input type="color" data-u="s" value="${db.set.s}"></div>
@@ -388,13 +413,13 @@ const A={
   if(CLOUD)cloudOrder(o);else{db.orders.push(o);save()}cart={};cartN();voucher(o);if(waOk())window.open(waUrl(o),"_blank","noopener");saveVoucher(o,true).catch(()=>{})},
  saverc(){saveVoucher(window.cur)},
  async addp(){const n=$("#nn").value.trim(),p=+$("#np").value;if(!n||!p)return;const f=$("#ni").files[0],img=f?await readImg(f):"";
-  db.prods.push({id:Date.now(),n,c:$("#nc").value,pr:p,col:db.set.p,img});save();admin();view()},
+  db.prods.push({id:Date.now(),n,c:$("#nc").value,pr:p,col:($("#nco")||{}).value||db.set.p,img});save();admin();view()},
  delp(t){if(!confirm("حذف المنتج؟"))return;db.prods=db.prods.filter(p=>p.id!=t.dataset.id);save();admin();view()},
  async sets(){const s=db.set;s.name=$("#sn").value.trim()||s.name;s.wa=$("#sw").value.trim();
   s.ph=$("#sp").value.split("\n").map(x=>x.trim()).filter(Boolean);
   const w=ad($("#sa").value);if(w.length>=6){if(CLOUD){try{await FB.updatePassword(au.currentUser,w);toast("تغيّر الرمز")}catch(x){toast("اطلعي وادخلي من جديد وجرّبي مرة ثانية")}}else{me.salt=rs();me.hash=await hp(w,me.salt)}}save();theme();view();admin()}
 };
-const ADM=["admin","atab","addp","delp","clrp","clrm","clrbg","clrc","rstd","sets","imp","demo"],isA=()=>!!(me&&me.role=="admin");
+const ADM=["admin","atab","addp","delp","clrp","clrm","clrbg","clrc","rstd","sets","imp","demo","theme"],isA=()=>!!(me&&me.role=="admin");
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(t&&A[t.dataset.a]){if(ADM.includes(t.dataset.a)&&!isA())return;A[t.dataset.a](t)}else if(e.target.id=="modal")close()});
 document.addEventListener("change",async e=>{const d=e.target.dataset;if(!isA())return;
  if(d.pf||d.mf||d.bf||d.cf){const file=e.target.files[0];if(!file)return;const img=await readImg(file,d.bf?1280:720);if(!img)return;
@@ -406,6 +431,92 @@ document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(!isA())ret
  if(d.u){const k=d.u,v=d.n?+t.value:t.value;if(k=="p"||k=="s")db.set[k]=v;else db.set.ui[k]=v;theme();if(["ha","sp","ca"].includes(k))view();later()}
  else if(d.cn){const v=t.value.trim();if(v)db.set.cn[d.cn]=v;else delete db.set.cn[d.cn];view();later()}});
 document.addEventListener("keydown",e=>{if(e.key=="Escape")close();if(e.key=="Enter"&&e.target.tagName=="INPUT"){if(e.target.closest("#fIn"))A.login();else if(e.target.closest("#fUp"))A.signup()}});
+/* ===== تيست المكياج ===== */
+const SKIN=["#fde3d3","#f8d0b4","#efb893","#dca077","#c68a5e","#a86a42","#84492b","#5d311d"],
+ HAIR=["#1b1018","#3b2314","#6b3e1f","#a9712f","#dcb871","#b3263c","#7c3aed","#e8e1d9"],
+ EYE=["#3b2a1a","#2f7a55","#3b72d1","#6b7280","#8a3f7a"],
+ SHAPES={oval:"M150 72C108 72 88 112 88 160C88 215 112 270 150 276C188 270 212 215 212 160C212 112 192 72 150 72Z",round:"M150 78C104 78 84 118 84 168C84 224 112 270 150 272C188 270 216 224 216 168C216 118 196 78 150 78Z",heart:"M150 74C106 74 86 108 88 150C90 196 118 246 150 284C182 246 210 196 212 150C214 108 194 74 150 74Z",square:"M150 74C112 74 90 96 90 140L90 200C90 244 116 274 150 274C184 274 210 244 210 200L210 140C210 96 188 74 150 74Z"},
+ SHN={oval:"بيضوي",round:"دائري",heart:"قلب",square:"مربع ناعم"},STY={long:"طويل",bob:"بوب",bun:"كعكة",short:"قصير"},
+ PRESETS=[{n:"وردي ملكي",p:"#ff5fa2",s:"#b388ff",m:"#6ee7d8",bg:"#170b2e",tx:"#fff3fb"},{n:"ذهبي فاخر",p:"#d4af37",s:"#e8a87c",m:"#ff8fa3",bg:"#14110c",tx:"#fff8e7"},{n:"أزرق مائي",p:"#38bdf8",s:"#6366f1",m:"#5eead4",bg:"#07182b",tx:"#eaf6ff"},{n:"خوخي حلو",p:"#ff8a6b",s:"#ffb86b",m:"#ff6fae",bg:"#2a1218",tx:"#fff1ea"},{n:"نعناعي",p:"#34d399",s:"#22d3ee",m:"#f9a8d4",bg:"#0a1f1c",tx:"#ecfff8"},{n:"ليلي أسود",p:"#ff2e63",s:"#7b2ff7",m:"#08d9d6",bg:"#0b0b10",tx:"#ffffff"},{n:"لافندر هادي",p:"#c084fc",s:"#f0abfc",m:"#a5f3fc",bg:"#1a1230",tx:"#f8f1ff"}];
+let F={skin:2,hair:1,eye:0,shape:"oval",style:"long"},look={},labCat="lips";
+try{Object.assign(F,JSON.parse(localStorage.getItem("kamir_face")||"{}"))}catch(e){}
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const shade=(h,a)=>{const n=parseInt(h.slice(1),16);return"#"+[n>>16,n>>8&255,n&255].map(c=>Math.max(0,Math.min(255,Math.round(c+a*2.55))).toString(16).padStart(2,"0")).join("")};
+const mixc=(a,b,t)=>{const x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);return"#"+[16,8,0].map(s=>{const u=x>>s&255,v=y>>s&255;return Math.round(u+(v-u)*t).toString(16).padStart(2,"0")}).join("")};
+function zone(p){const n=p.n||"";if(p.c=="lips")return"lips";
+ if(p.c=="eyes")return/ماسكارا|رموش/.test(n)?"mascara":/ايلاينر|آيلاينر|كحل|لاينر/.test(n)?"liner":"shadow";
+ if(p.c=="face")return/أساس|اساس|فاونديشن|كونسيلر|بودرة|كريم/.test(n)?"foundation":"blush";
+ return{nails:"nails",perf:"perf",skin:"glow"}[p.c]||null}
+const zn=k=>look[k]&&db.prods.find(x=>x.id==look[k])||null;
+const zc=(k,d)=>{const p=zn(k);return p&&/^#[0-9a-f]{6}$/i.test(p.col||"")?p.col:d};
+function faceSVG(){
+ const sk=SKIN[F.skin],sd=shade(sk,-14),hr=HAIR[F.hair],hd=shade(hr,-14),ey=EYE[F.eye],P=db.set.p,S=db.set.s,fs=SHAPES[F.shape]||SHAPES.oval,st=F.style;
+ const lipN=mixc(sk,"#c4506a",.55),lp=zc("lips",lipN),gloss=zn("lips")&&/ملمع|لمعة|gloss/i.test(zn("lips").n);
+ const sh=zn("shadow")?zc("shadow","#b388ff"):"",ma=zn("mascara")?zc("mascara","#1b0f14"):"",li=zn("liner")?zc("liner","#1b0f14"):"",bl=zn("blush")?zc("blush","#ff7ab0"):"",fd=zn("foundation")?zc("foundation",sk):"";
+ const back={long:`<path d="M150 52C96 52 70 100 70 170C70 250 60 300 76 350L110 350C100 300 108 250 108 200L192 200C192 250 200 300 190 350L224 350C240 300 230 250 230 170C230 100 204 52 150 52Z" fill="${hr}"/>`,
+  bob:`<path d="M150 54C98 54 74 100 74 160C74 215 70 250 84 268C100 276 108 262 108 250L192 250C192 262 200 276 216 268C230 250 226 215 226 160C226 100 202 54 150 54Z" fill="${hr}"/>`,
+  bun:`<circle cx="150" cy="46" r="27" fill="${hr}"/><path d="M150 62C104 62 84 106 86 150L214 150C216 106 196 62 150 62Z" fill="${hr}"/>`,
+  short:`<path d="M150 62C102 62 80 100 84 152L216 152C220 100 198 62 150 62Z" fill="${hr}"/>`}[st];
+ const front=(st=="bun"?`<path d="M90 126C96 86 130 72 150 72C170 72 204 86 210 126C190 98 170 90 150 90C130 90 110 98 90 126Z" fill="${hr}"/>`:`<path d="M88 134C90 86 128 66 166 74C196 80 214 106 212 134C196 106 176 92 150 90C124 92 102 108 88 134Z" fill="${hr}"/>`)
+  +(st=="long"?`<path d="M86 150C74 210 80 270 70 330L96 330C100 270 94 210 98 160Z" fill="${hr}"/><path d="M214 150C226 210 220 270 230 330L204 330C200 270 206 210 202 160Z" fill="${hr}"/>`:"");
+ const eye=(cx,m,id)=>{const d=`M${cx-18} 165Q${cx} 150 ${cx+18} 165Q${cx} 178 ${cx-18} 165Z`,x=m?-1:1,o=x*18;
+  return`<path d="${d}" fill="#fff"/><g clip-path="url(#${id})"><circle cx="${cx}" cy="165" r="8" fill="${ey}"/><circle cx="${cx}" cy="165" r="3.4" fill="#120a0e"/><circle cx="${cx-2.5}" cy="162.5" r="1.8" fill="#fff"/></g>`
+  +(sh?`<path d="M${cx-20} 164Q${cx} 138 ${cx+20} 164Q${cx} 151 ${cx-20} 164Z" fill="${sh}" opacity=".85" filter="url(#bl2)"/>`:"")
+  +`<path d="M${cx-18} 165Q${cx} 150 ${cx+18} 165" stroke="${li||"#1b0f14"}" stroke-width="${li?3.4:2}" fill="none" stroke-linecap="round"/>`
+  +(li?`<path d="M${cx+(m?18:-18)} 165L${cx+(m?26:-26)} 159" stroke="${li}" stroke-width="3" stroke-linecap="round"/>`:"")
+  +(ma?`<path d="${[-14,-8,0,8,15].map((k,i)=>`M${cx+k} ${[161,156,153,156,161][i]}L${cx+k*1.3} ${[153,147,144,147,153][i]}`).join("")}" stroke="${ma}" stroke-width="1.9" stroke-linecap="round"/>`:"")};
+ const sp=(x,y,z)=>`<path class="tw" style="animation-delay:${z}s" d="M${x} ${y-7}L${x+2} ${y-2}L${x+7} ${y}L${x+2} ${y+2}L${x} ${y+7}L${x-2} ${y+2}L${x-7} ${y}L${x-2} ${y-2}Z" fill="#fff"/>`;
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="900" height="1200"><defs>
+<radialGradient id="bgf" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="${S}" stop-opacity=".6"/><stop offset="1" stop-color="${P}" stop-opacity=".2"/></radialGradient>
+<linearGradient id="fk" x1="0" x2="1"><stop offset="0" stop-color="${sd}"/><stop offset=".22" stop-color="${sk}"/><stop offset=".78" stop-color="${sk}"/><stop offset="1" stop-color="${sd}"/></linearGradient>
+<filter id="bl"><feGaussianBlur stdDeviation="5"/></filter><filter id="bl2"><feGaussianBlur stdDeviation="1.3"/></filter>
+<clipPath id="cf"><path d="${fs}"/></clipPath><clipPath id="e1"><path d="M104 165Q122 150 140 165Q122 178 104 165Z"/></clipPath><clipPath id="e2"><path d="M160 165Q178 150 196 165Q178 178 160 165Z"/></clipPath></defs>
+<rect width="300" height="400" fill="url(#bgf)"/>${back}
+<ellipse cx="89" cy="170" rx="8" ry="15" fill="${sk}"/><ellipse cx="211" cy="170" rx="8" ry="15" fill="${sk}"/>
+<path d="M128 250V304Q150 334 172 304V250Z" fill="${sd}"/><path d="M40 400C46 336 96 306 128 304Q150 334 172 304C204 306 254 336 260 400Z" fill="${P}"/>
+<path d="${fs}" fill="url(#fk)"/>${fd?`<path d="${fs}" fill="${fd}" opacity=".6"/>`:""}
+<g clip-path="url(#cf)"><ellipse cx="112" cy="206" rx="21" ry="12" fill="${bl||"#ff8aa0"}" opacity="${bl?.6:.14}" filter="url(#bl)"/><ellipse cx="188" cy="206" rx="21" ry="12" fill="${bl||"#ff8aa0"}" opacity="${bl?.6:.14}" filter="url(#bl)"/>
+${zn("glow")?`<ellipse cx="112" cy="192" rx="20" ry="9" fill="#fff" opacity=".4" filter="url(#bl)"/><ellipse cx="188" cy="192" rx="20" ry="9" fill="#fff" opacity=".4" filter="url(#bl)"/><ellipse cx="150" cy="180" rx="5" ry="22" fill="#fff" opacity=".22" filter="url(#bl)"/>`:""}</g>
+<path d="M100 141Q120 127 142 139M158 139Q180 127 200 141" stroke="${hd}" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+${eye(122,0,"e1")}${eye(178,1,"e2")}
+<path d="M150 176Q145 200 140 206Q150 212 160 206Q155 200 150 176" fill="none" stroke="${sd}" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+<path d="M122 238Q136 228 150 233Q164 228 178 238Q164 241 150 242Q136 241 122 238Z" fill="${lp}"/><path d="M122 238Q150 266 178 238Q164 242 150 242Q136 242 122 238Z" fill="${shade(lp,-6)}"/>
+${gloss?'<ellipse cx="140" cy="249" rx="9" ry="3.2" fill="#fff" opacity=".65"/><ellipse cx="164" cy="248" rx="5" ry="2" fill="#fff" opacity=".5"/>':'<ellipse cx="144" cy="250" rx="7" ry="2" fill="#fff" opacity=".12"/>'}
+<path d="M122 238Q150 245 178 238" stroke="${shade(lp,-30)}" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+${front}${zn("glow")?sp(104,200,0)+sp(196,198,.6)+sp(150,128,1.1):""}
+${zn("perf")?`<g fill="${zc("perf","#ffffff")}">${[[236,296,0],[252,276,.4],[226,266,.8],[256,310,1.2],[240,252,1.6]].map(a=>`<circle class="tw" style="animation-delay:${a[2]}s" cx="${a[0]}" cy="${a[1]}" r="4"/>`).join("")}</g>`:""}</svg>`}
+function handSVG(){const sk=SKIN[F.skin],nc=zc("nails",mixc(sk,"#ffd6d6",.5));
+ const f=[[30,64],[62,78],[94,84],[126,70]].map(([x,h])=>`<rect x="${x}" y="${104-h}" width="26" height="${h+8}" rx="13" fill="${sk}"/><ellipse cx="${x+13}" cy="${104-h+15}" rx="9" ry="13" fill="${nc}"/><ellipse cx="${x+10}" cy="${104-h+9}" rx="2.4" ry="5" fill="#fff" opacity=".4"/>`).join("");
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-26 0 216 130"><rect x="24" y="86" width="136" height="40" rx="20" fill="${sk}"/>${f}<g transform="rotate(-38 28 100)"><rect x="6" y="52" width="26" height="62" rx="13" fill="${sk}"/><ellipse cx="19" cy="66" rx="9" ry="13" fill="${nc}"/></g></svg>`}
+function labView(){const L=$("#lab"),sc=L.scrollTop;
+ const sw=(k,a)=>a.map((c,i)=>`<button class="sw ${F[k]==i?"on":""}" style="background:${c}" data-a="lf" data-k="${k}" data-i="${i}" aria-label="${k} ${i+1}"></button>`).join("");
+ const ch=(k,o)=>Object.keys(o).map(v=>`<button class="chip ${F[k]==v?"on":""}" data-a="lf" data-k="${k}" data-v="${v}">${o[v]}</button>`).join("");
+ const tabs=CATS.map(c=>`<button class="chip ${labCat==c.k?"on":""}" data-a="lc" data-k="${c.k}">${esc(cl(c.k))}</button>`).join("");
+ const list=db.prods.filter(p=>p.c==labCat).map(p=>{const z=zone(p),on=z&&look[z]==p.id;return`<button class="prod ${on?"on":""}" data-a="lt" data-id="${p.id}"><i style="background:${esc(p.col||"#ff5fa2")}"></i><span>${esc(p.n)}</span><small>${fmt(p.pr)}</small></button>`}).join("")||'<p style="color:var(--mu)">ماكو منتجات بهذا القسم هسه.</p>';
+ L.innerHTML=`<div class="labtop"><button class="btn sm ghost" data-a="labx">رجوع</button><b style="font-family:var(--hf,'Reem Kufi');font-size:1.3rem">تيست المكياج ✨</b><button class="btn sm" data-a="lr">🎲 وجه عشوائي</button></div>
+<div class="labstage"><div class="facebox" id="fb">${faceSVG()}</div><div><div class="handbox">${handSVG()}</div><p class="hint">اختاري منتج من تحت وشوفيه على الوجه واليد.</p></div></div>
+<div class="labpanel glass"><label>لون البشرة</label><div class="sws">${sw("skin",SKIN)}</div><label>لون الشعر</label><div class="sws">${sw("hair",HAIR)}</div><label>لون العيون</label><div class="sws">${sw("eye",EYE)}</div><label>شكل الوجه</label><div class="chips">${ch("shape",SHN)}</div><label>الشعر</label><div class="chips">${ch("style",STY)}</div></div>
+<h3 class="sec">جرّبي المنتجات</h3><div class="chips tabs2">${tabs}</div><div class="prods">${list}</div>
+<div class="labbar glass"><button class="btn ghost" data-a="lx">امسحي المكياج</button><button class="btn ghost" data-a="lsave">حفظ الصورة</button><button class="btn" data-a="lcart">ضيفي للسلة (${Object.keys(look).length})</button></div>`;L.scrollTop=sc}
+async function labSave(){try{const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(faceSVG())});
+ const c=document.createElement("canvas");c.width=900;c.height=1200;const x=c.getContext("2d");x.drawImage(img,0,0,900,1200);x.fillStyle="rgba(255,255,255,.92)";x.font='56px "'+db.set.ui.nf+'",sans-serif';x.textAlign="center";x.fillText(db.set.name,450,1150);
+ const b=await new Promise(r=>c.toBlob(r,"image/png")),fn="my-look.png",f=new File([b],fn,{type:"image/png"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=="AbortError")return}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.append(a);a.click();a.remove()}catch(e){toast("ما كدرنا نحفظ الصورة")}}
+Object.assign(A,{
+ lab(){const L=$("#lab");L.classList.remove("hide");L.classList.remove("in");void L.offsetWidth;L.classList.add("in");labView()},
+ labx(){$("#lab").classList.add("hide")},
+ lf(t){const d=t.dataset;F[d.k]=d.v!==undefined?d.v:+d.i;try{localStorage.setItem("kamir_face",JSON.stringify(F))}catch(e){}labView()},
+ lr(){F={skin:rnd(SKIN.length),hair:rnd(HAIR.length),eye:rnd(EYE.length),shape:pick(Object.keys(SHAPES)),style:pick(Object.keys(STY))};try{localStorage.setItem("kamir_face",JSON.stringify(F))}catch(e){}labView();const b=$("#fb");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")},
+ lc(t){labCat=t.dataset.k;labView()},
+ lt(t){const p=db.prods.find(x=>x.id==t.dataset.id),z=p&&zone(p);if(!z){toast("هذا المنتج ما ينجرّب على الوجه");return}if(look[z]==p.id)delete look[z];else look[z]=p.id;labView()},
+ lx(){look={};labView()},
+ lsave(){labSave()},
+ lcart(){let n=0;Object.values(look).forEach(id=>{cart[id]=(cart[id]||0)+1;n++});cartN();toast(n?"انضافت "+n+" منتجات للسلة 🛍️":"جرّبي منتج أول")},
+ theme(t){const q=PRESETS[+t.dataset.i];if(!q)return;db.set.p=q.p;db.set.s=q.s;Object.assign(db.set.ui,{m:q.m,bg:q.bg,tx:q.tx});save();theme();view();admin()},
+ myid(){modal(`${X}<h3>تفعيل الإدارة</h3><p>هذا رمز حسابچ (UID):</p><input readonly value="${esc(me.uid||"")}" onclick="this.select()"><p style="color:var(--mu)">إذا هذا حساب الإدارة: افتحي Firebase ← Firestore Database ← Data ← collection باسم <b>admins</b> ← Document ID = هذا الرمز ← حقل <b>ok</b> نوعه boolean وقيمته true. بعدها اطلعي وادخلي من جديد.</p>`)}
+});
+
 /* ===== الربط مع Firebase ===== */
 let FB=null,au=null,fs=null,unsubs=[],lastP={},lastM={},lastS="",media={},busy=0,booted=0,chain=Promise.resolve();
 const first={s:1,p:1,m:1};
